@@ -1,0 +1,38 @@
+@use '../fonts' as *;
+
+.ribbons {
+  --ribbon-w: 7rem; //total ribbon length
+  --peek: 2rem; // how much shows at rest
+  --tuck: 1rem; // how much stays hidden when pulled out
+  position: fixed;
+  top: 7rem;
+  left: calc(50% + var(--paper-w) / 2); // the paper's right edge
+  z-index: 0;
+  flex-direction: column;
+  gap: .6rem;
+  filter: drop-shadow(1px 2px 2px rgba(0,0,0,.35));
+}
+
+.ribbon {
+  display: block;
+  width: var(--ribbon-w);
+  padding: .45rem 1.4rem .45rem calc(var(--tuck) + .5rem);
+  background: var(--c);
+  color: #fff;
+  font-family: $font-hand;
+  font-size: 1.3rem;
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - .9rem) 50%, 100% 100%, 0 100%);
+  transform: translateX(calc(var(--peek) - var(--ribbon-w)));
+  transition: transform .2s ease;
+
+  &:hover, &:focus-visible, &[aria-current] {
+    transform: translateX(calc(var(--tuck) * -1));
+  }
+
+  //fixed colors, so every page shows all four seasons regardless of its own theme
+  &[data-season="spring"] { --c: #c9a0b8; }
+  &[data-season="summer"] { --c: #7aa05a; }
+  &[data-season="autumn"] { --c: #8a3b4a; }
+  &[data-season="winter"] { --c: #7d6b8f; }
+}

@@ -1,5 +1,14 @@
 @use 'colors';
 
-//@use 'page-setup/...';
-//@use 'navigation/...';
-//@use 'cards/...';
+@use 'page-setup/desk';
+@use 'page-setup/paper';
+@use 'page-setup/text';
+
+@use 'navigation/index-page';
+@use 'navigation/ribbons';
+@use 'navigation/pager';
+
+@use 'cards/recipe';
+@use 'cards/patient';
+@use 'cards/status';
+@use 'cards/forage-list';

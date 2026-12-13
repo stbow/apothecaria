@@ -27,6 +27,7 @@ classes = active, treated, missed
 styles/
 ├── main.scss
 ├── _colors.scss  ← root, seasons, card paper, desk text
+├── _fonts.scss
 ├── page-setup/
 │   ├── _desk.scss ← header, body
 │   ├── _text.scss ← h2–h6, a, hr, tags, travel
@@ -36,6 +37,7 @@ styles/
 │   ├── _pager.scss ← includes .pager-off
 │   └── _index-page.scss
 └── cards/
+    ├── _card-helper.scss ← mixin for removing the header background
     ├── _recipe.scss ← includes the tape
     ├── _patient.scss ← includes the pin and stamps
     ├── _status.scss

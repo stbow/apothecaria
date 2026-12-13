@@ -1,0 +1,20 @@
+@use '../fonts' as *;
+
+.index-weeks a,
+.index-weeks .pager-off {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  text-decoration: none;
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--paper);
+  }
+}

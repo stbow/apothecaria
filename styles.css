@@ -1,48 +1,49 @@
-/* ---- ROOT AND COLORS ---- */
-
+@charset "UTF-8";
 :root {
   --paper-w: 44rem;
   color-scheme: light dark;
-  --desk:      light-dark(#5a4632, #1f1a16);
-  --paper:     light-dark(#f3eddc, #25221f);
-  --ink:       light-dark(#33302b, #e6d9bd);
-  --accent:    light-dark(#3d4a7a, #8d9bd1);
+  --desk: light-dark(#5a4632, #1f1a16);
+  --paper: light-dark(#f3eddc, #25221f);
+  --ink: light-dark(#33302b, #e6d9bd);
+  --accent: light-dark(#3d4a7a, #8d9bd1);
   --highlight: light-dark(#b8923a, #d0aa55);
 }
 
-:root[data-bs-theme="light"] { color-scheme: light; }
+:root[data-bs-theme=light] {
+  color-scheme: light;
+}
 
-:root[data-bs-theme="dark"]  { color-scheme: dark; }
+:root[data-bs-theme=dark] {
+  color-scheme: dark;
+}
 
-[data-season="spring"] {
-  --paper:     light-dark(#f4efdc, #2a231c);
-  --ink:       light-dark(#3b3226, #e6d5b8);
-  --accent:    light-dark(#6b8e4e, #8fae72);
+[data-season=spring] {
+  --paper: light-dark(#f4efdc, #2a231c);
+  --ink: light-dark(#3b3226, #e6d5b8);
+  --accent: light-dark(#6b8e4e, #8fae72);
   --highlight: light-dark(#c9a0b8, #b58aa3);
 }
 
-[data-season="summer"] {
-  --paper:     light-dark(#f6ecd0, #2c241a);
-  --ink:       light-dark(#3a2e20, #e8d6b0);
-  --accent:    light-dark(#b7791f, #d19a45);
+[data-season=summer] {
+  --paper: light-dark(#f6ecd0, #2c241a);
+  --ink: light-dark(#3a2e20, #e8d6b0);
+  --accent: light-dark(#b7791f, #d19a45);
   --highlight: light-dark(#7aa05a, #8fb070);
 }
 
-[data-season="autumn"] {
-  --paper:     light-dark(#f1e3cb, #2b211a);
-  --ink:       light-dark(#3d2b1f, #e8d2b4);
-  --accent:    light-dark(#a8502a, #cf7a52);
+[data-season=autumn] {
+  --paper: light-dark(#f1e3cb, #2b211a);
+  --ink: light-dark(#3d2b1f, #e8d2b4);
+  --accent: light-dark(#a8502a, #cf7a52);
   --highlight: light-dark(#8a3b4a, #b0626f);
 }
 
-[data-season="winter"] {
-  --paper:     light-dark(#ece9e2, #22252b);
-  --ink:       light-dark(#2e3138, #d8dde6);
-  --accent:    light-dark(#5c7a8a, #86a6b6);
+[data-season=winter] {
+  --paper: light-dark(#ece9e2, #22252b);
+  --ink: light-dark(#2e3138, #d8dde6);
+  --accent: light-dark(#5c7a8a, #86a6b6);
   --highlight: light-dark(#7d6b8f, #a290b5);
 }
-
-/* ---- PAGE ELEMENTS ---- */
 
 header {
   display: grid;
@@ -50,29 +51,24 @@ header {
   align-items: center;
   margin: 1rem;
 }
-
 header .home-link {
   grid-column: 1;
   justify-self: start;
 }
-
 header .btn {
   color: #efe3c8;
   font-size: 1.375rem;
 }
-
 header .btn:hover {
   color: #fff;
 }
-
-header h1  {
+header h1 {
   grid-column: 2;
   color: #efe3c8;
   font-family: "Caveat", cursive;
   margin: 0;
   text-align: center;
 }
-
 header #theme-toggle {
   grid-column: 3;
   justify-self: end;
@@ -93,9 +89,21 @@ a {
   color: var(--accent);
   text-decoration: none;
 }
-
 a:hover {
   text-decoration: underline;
+}
+
+.paper.container {
+  max-width: var(--paper-w);
+  position: relative;
+  z-index: 1;
+  position: relative;
+  display: flow-root;
+  margin: 2rem auto 1rem;
+  padding: 2.5rem 2.25rem 2.5rem 3.25rem;
+  background: linear-gradient(var(--accent) 55%, transparent 0) 1.5rem 0/2px 14px repeat-y, var(--paper);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
 hr {
@@ -105,10 +113,9 @@ hr {
   overflow: visible;
   height: auto;
 }
-
 hr::after {
   content: "❦";
-  color: var(--accent);
+  color: var(--highlight);
   font-size: 1.4rem;
 }
 
@@ -117,22 +124,30 @@ hr::after {
   font-style: italic;
   font-variant: small-caps;
 }
-
 .tags > .bi {
   font-size: 0.75rem;
 }
 
 .card .tags {
   display: inline-block;
-  padding: .2rem .45rem;
+  padding: 0.2rem 0.45rem;
   border: 1px solid currentColor;
-  border-radius: .25rem;
-  font: .9rem "IBM Plex Mono", monospace;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+  font-family: "IBM Plex Mono", monospace;
   font-style: normal;
   font-variant: normal;
 }
 
-/* ---- INDEX PAGE ---- */
+.travel {
+  width: fit-content;
+  max-width: 80%;
+  margin: 1.75rem;
+  text-align: right;
+  font-style: italic;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
 
 .index-weeks a,
 .index-weeks .pager-off {
@@ -147,157 +162,52 @@ hr::after {
   font-family: "Caveat", cursive;
   font-size: 1.3rem;
 }
-
-.index-weeks a:hover {
+.index-weeks a:hover,
+.index-weeks .pager-off:hover {
   background: var(--accent);
   color: var(--paper);
 }
 
-/* ---- JOURNAL PAGES ---- */
-
-/* ---- JOURNALS NAV RIBBON ---- */
-
 .ribbons {
-  --ribbon-w: 7rem; /* total ribbon length */
-  --peek: 2rem; /* how much shows at rest */
-  --tuck: 1rem; /* how much stays hidden when pulled out */
+  --ribbon-w: 7rem;
+  --peek: 2rem;
+  --tuck: 1rem;
   position: fixed;
   top: 7rem;
-  left: calc(50% + var(--paper-w) / 2); /* the paper's right edge */
+  left: calc(50% + var(--paper-w) / 2);
   z-index: 0;
   flex-direction: column;
-  gap: .6rem;
-  filter: drop-shadow(1px 2px 2px rgba(0,0,0,.35));
+  gap: 0.6rem;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35));
 }
 
 .ribbon {
   display: block;
   width: var(--ribbon-w);
-  padding: .45rem 1.4rem .45rem calc(var(--tuck) + .5rem);
+  padding: 0.45rem 1.4rem 0.45rem calc(var(--tuck) + 0.5rem);
   background: var(--c);
   color: #fff;
   font-family: "Caveat", cursive;
   font-size: 1.3rem;
   text-decoration: none;
-  clip-path: polygon(0 0, 100% 0, calc(100% - .9rem) 50%, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 50%, 100% 100%, 0 100%);
   transform: translateX(calc(var(--peek) - var(--ribbon-w)));
-  transition: transform .2s ease;
+  transition: transform 0.2s ease;
 }
-
-.ribbon:hover,
-.ribbon:focus-visible,
-.ribbon[aria-current] { transform: translateX(calc(var(--tuck) * -1)); }
-
-/* fixed colors, so every page shows all four seasons regardless of its own theme */
-.ribbon[data-season="spring"] { --c: #c9a0b8; }
-.ribbon[data-season="summer"] { --c: #7aa05a; }
-.ribbon[data-season="autumn"] { --c: #8a3b4a; }
-.ribbon[data-season="winter"] { --c: #7d6b8f; }
-
-/* ---- JOURNAL ENTRIES ---- */
-
-.paper.container {
-  max-width: var(--paper-w);
-  position: relative;
-  z-index: 1;
-  position: relative;
-  display: flow-root;
-  margin: 2rem auto 1rem;
-  padding: 2.5rem 2.25rem 2.5rem 3.25rem;
-  background:
-    linear-gradient(var(--accent) 55%, transparent 0) 1.5rem 0 / 2px 14px repeat-y,
-    var(--paper);
-  border-radius: 2px 6px 6px 2px;
-  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+.ribbon:hover, .ribbon:focus-visible, .ribbon[aria-current] {
+  transform: translateX(calc(var(--tuck) * -1));
 }
-
-/* ---- STATUS CARDS ---- */
-
-.status.card {
-  position: relative;
-  width: 11rem;
-  background: light-dark(#f7e27a, #8a7a2f);
-  color: light-dark(#3b3226, #f3ead0);
-  border: 0;
-  border-radius: 0;
-  transform: rotate(2.5deg);
-  box-shadow: 2px 4px 8px rgba(0,0,0,.25);
-  font-family: "Shadows Into Light", cursive;
+.ribbon[data-season=spring] {
+  --c: #c9a0b8;
 }
-
-.status .card-header {
-  background: none;
-  border: 0;
+.ribbon[data-season=summer] {
+  --c: #7aa05a;
 }
-
-.status.card::after { /* dog-eared corner */
-  content: "";
-  position: absolute; right: 0; bottom: 0;
-  width: 1.2rem; height: 1.2rem;
-  background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,.18) 50%);
+.ribbon[data-season=autumn] {
+  --c: #8a3b4a;
 }
-
-/* ---- FORAGE LIST CARDS ---- */
-
-.forage-list.card {
-  width: 15rem;
-  background: none;
-  border: 0;
-  transform: rotate(-2deg);
-  filter: drop-shadow(2px 4px 4px rgba(0,0,0,.3)); /* shadow follows the torn shape */
-}
-
-.forage-list .card-body {
-  background: light-dark(#e9dcc0, #3a3026);
-  clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 3%, 52% 0, 66% 2%, 80% 0, 92% 3%, 100% 1%,
-    100% 97%, 91% 100%, 78% 97%, 62% 100%, 47% 98%, 31% 100%, 17% 97%, 8% 100%, 0 98%);
-}
-
-.forage-list .card-header {
-  background: none;
-  border: 0;
-}
-
-.forage-list .card-title {
-  font-family: "Caveat", cursive;
-  font-size: 1.5rem;
-}
-
-/* ---- TRAVEL INDICATOR ---- */
-
-.travel {
-  width: fit-content;
-  max-width: 80%;
-  margin: 1.75rem;
-  text-align: right;
-  font-style: italic;
-  font-size: .95rem;
-  opacity: .8;
-}
-
-/* ---- RECIPE CARDS ---- */
-
-.recipe-card.card {
-  position: relative;
-  background: light-dark(#fffdf5, #352c23);
-  color: var(--ink);
-  border: 0;
-  border-top: 3px solid #b5483a;
-  transform: rotate(-1deg);
-  box-shadow: 1px 3px 8px rgba(0,0,0,.25);
-}
-
-.recipe-card .card-header, .recipe-card .card-footer {
-  background: none;
-}
-
-.recipe-card::before { /* the tape */
-  content: "";
-  position: absolute; top: -.8rem; left: 50%;
-  width: 6rem; height: 1.6rem;
-  transform: translateX(-50%) rotate(-2deg);
-  background: rgba(230,215,160,.55);
-  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+.ribbon[data-season=winter] {
+  --c: #7d6b8f;
 }
 
 .journal-pager {
@@ -306,106 +216,164 @@ hr::after {
   align-items: baseline;
   max-width: 44rem;
   margin: 1rem auto 2rem;
-  padding: 0 .5rem;
+  padding: 0 0.5rem;
   color: #efe3c8;
-  font-family: "Caveat", cursive; font-size: 1.4rem;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
 }
-
 .journal-pager a {
   color: inherit;
   text-decoration: none;
 }
-
 .journal-pager a:hover {
   text-decoration: underline;
 }
 
 .pager-off {
-  opacity: .4;
+  opacity: 0.4;
 }
 
-
-
-/* ---- PATIENTS LIST PAGE ---- */
-
-.patient.card {
+.recipe-card {
+  position: relative;
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
   border: 0;
-  border-left: 4px solid var(--accent);
-  border-radius: 2px;
-  box-shadow: 1px 3px 8px rgba(0,0,0,.25);
-  transition: transform .15s ease, box-shadow .15s ease;
+  border-top: 3px solid #b5483a;
+  transform: rotate(-1deg);
+  box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
+}
+.recipe-card .card-header, .recipe-card .card-footer {
+  background: none;
+}
+.recipe-card::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.6rem;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(230, 215, 160, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
-.col:nth-child(odd)  > .patient { transform: rotate(-.8deg); }
-.col:nth-child(even) > .patient { transform: rotate(.8deg); }
-.patient:hover { transform: rotate(0) translateY(-3px); box-shadow: 2px 8px 14px rgba(0,0,0,.3); }
-
-/* highlight the card when linked from a journal entry */
-.patient:target { outline: 2px dashed var(--accent); outline-offset: 5px; }
-
+.patient {
+  background: light-dark(#fffdf5, #352c23);
+  color: var(--ink);
+  border: 0;
+  border-left: 4px solid var(--highlight);
+  border-radius: 2px;
+  box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.col:nth-child(odd) > .patient {
+  transform: rotate(-0.8deg);
+}
+.col:nth-child(even) > .patient {
+  transform: rotate(0.8deg);
+}
+.patient:hover {
+  transform: rotate(0) translateY(-3px);
+  box-shadow: 2px 8px 14px rgba(0, 0, 0, 0.3);
+}
+.patient:target {
+  outline: 2px dashed var(--accent);
+  outline-offset: 5px;
+}
 .patient .card-header, .patient .card-footer {
   background: none;
 }
-
 .patient .card-title {
   padding-right: 6rem;
-  font-family: "Caveat", cursive;
   font-size: 1.9rem;
   color: var(--accent);
 }
-
 .patient .card-subtitle {
-  margin-bottom: .9rem;
+  margin-bottom: 0.9rem;
   font-style: italic;
-  opacity: .75;
+  opacity: 0.75;
 }
-
-/* pushpin */
 .patient::before {
   content: "";
-  position: absolute; top: -.45rem; left: 50%;
-  width: .9rem; height: .9rem;
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
   border-radius: 50%;
   background: var(--highlight);
-  box-shadow: 0 2px 3px rgba(0,0,0,.35);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
 }
+.patient .stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
 
-/* rubber-stamp status */
 .stamp {
   display: inline-block;
-  padding: .1rem .5rem;
+  padding: 0.1rem 0.5rem;
   border: 2px solid currentColor;
   border-radius: 4px;
   transform: rotate(-6deg);
-  font: 700 .75rem "IBM Plex Mono", monospace;
-  letter-spacing: .12em;
+  font: 700 0.75rem "IBM Plex Mono", monospace;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: .8;
+  opacity: 0.8;
+}
+.stamp.active {
+  color: light-dark(#a8502a, #cf7a52);
+}
+.stamp.treated {
+  color: light-dark(#4f7a3a, #8fb070);
+}
+.stamp.missed {
+  color: light-dark(#8a3b4a, #b0626f);
 }
 
-.patient .stamp { position: absolute; top: 1rem; right: 1rem; }
-.stamp.active  { color: light-dark(#a8502a, #cf7a52); }
-.stamp.treated { color: light-dark(#4f7a3a, #8fb070); }
-.stamp.missed   { color: light-dark(#8a3b4a, #b0626f); }
-
-/* FOR REFERENCE ONLY
-.caveat-regular {
-  font-family: "Caveat", cursive;
-  font-weight: 400;
-  font-size: 130%;
-}
-
-.shadows-into-light-regular {
+.status {
+  position: relative;
+  width: 11rem;
+  background: light-dark(#f7e27a, #8a7a2f);
+  color: light-dark(#3b3226, #f3ead0);
+  border: 0;
+  border-radius: 0;
+  transform: rotate(2.5deg);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.25);
   font-family: "Shadows Into Light", cursive;
-  font-weight: 400;
-  font-style: normal;
+}
+.status .card-header {
+  background: none;
+  border: 0;
+}
+.status::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.18) 50%);
 }
 
-.nothing-you-could-do-regular {
-  font-family: "Nothing You Could Do", cursive;
-  font-weight: 400;
+.forage-list {
+  width: 15rem;
+  background: none;
+  border: 0;
+  transform: rotate(-2deg);
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3));
 }
-*/
+.forage-list .card-header {
+  background: none;
+  border: 0;
+}
+.forage-list .card-title {
+  font-size: 1.5rem;
+}
+.forage-list .card-body {
+  background: light-dark(#e9dcc0, #3a3026);
+  clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 3%, 52% 0, 66% 2%, 80% 0, 92% 3%, 100% 1%, 100% 97%, 91% 100%, 78% 97%, 62% 100%, 47% 98%, 31% 100%, 17% 97%, 8% 100%, 0 98%);
+}
+
+/*# sourceMappingURL=styles.css.map */

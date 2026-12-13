@@ -1,0 +1,41 @@
+:root {
+  --paper-w: 44rem;
+  color-scheme: light dark;
+  --desk:      light-dark(#5a4632, #1f1a16);
+  --paper:     light-dark(#f3eddc, #25221f);
+  --ink:       light-dark(#33302b, #e6d9bd);
+  --accent:    light-dark(#3d4a7a, #8d9bd1);
+  --highlight: light-dark(#b8923a, #d0aa55);
+}
+
+:root[data-bs-theme="light"] { color-scheme: light; }
+
+:root[data-bs-theme="dark"]  { color-scheme: dark; }
+
+[data-season="spring"] {
+  --paper:     light-dark(#f4efdc, #2a231c);
+  --ink:       light-dark(#3b3226, #e6d5b8);
+  --accent:    light-dark(#6b8e4e, #8fae72);
+  --highlight: light-dark(#c9a0b8, #b58aa3);
+}
+
+[data-season="summer"] {
+  --paper:     light-dark(#f6ecd0, #2c241a);
+  --ink:       light-dark(#3a2e20, #e8d6b0);
+  --accent:    light-dark(#b7791f, #d19a45);
+  --highlight: light-dark(#7aa05a, #8fb070);
+}
+
+[data-season="autumn"] {
+  --paper:     light-dark(#f1e3cb, #2b211a);
+  --ink:       light-dark(#3d2b1f, #e8d2b4);
+  --accent:    light-dark(#a8502a, #cf7a52);
+  --highlight: light-dark(#8a3b4a, #b0626f);
+}
+
+[data-season="winter"] {
+  --paper:     light-dark(#ece9e2, #22252b);
+  --ink:       light-dark(#2e3138, #d8dde6);
+  --accent:    light-dark(#5c7a8a, #86a6b6);
+  --highlight: light-dark(#7d6b8f, #a290b5);
+}

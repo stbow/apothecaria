@@ -1,0 +1,14 @@
+.paper.container {
+  max-width: var(--paper-w);
+  position: relative;
+  z-index: 1;
+  position: relative;
+  display: flow-root;
+  margin: 2rem auto 1rem;
+  padding: 2.5rem 2.25rem 2.5rem 3.25rem;
+  background:
+    linear-gradient(var(--accent) 55%, transparent 0) 1.5rem 0 / 2px 14px repeat-y,
+    var(--paper);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}

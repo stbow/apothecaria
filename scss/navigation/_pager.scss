@@ -1,0 +1,26 @@
+@use '../fonts' as *;
+
+.journal-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 44rem;
+  margin: 1rem auto 2rem;
+  padding: 0 .5rem;
+  color: #efe3c8;
+  font-family: $font-hand;
+  font-size: 1.4rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.pager-off {
+  opacity: .4;
+}

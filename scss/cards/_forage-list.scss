@@ -1,0 +1,23 @@
+@use 'card-helper';
+
+.forage-list {
+  width: 15rem;
+  background: none;
+  border: 0;
+  transform: rotate(-2deg);
+  filter: drop-shadow(2px 4px 4px rgba(0,0,0,.3)); // shadow follows the torn shape
+
+  .card-header {
+    @include card-helper.clean-card;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+
+  .card-body {
+    background: light-dark(#e9dcc0, #3a3026);
+    clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 3%, 52% 0, 66% 2%, 80% 0, 92% 3%, 100% 1%,
+    100% 97%, 91% 100%, 78% 97%, 62% 100%, 47% 98%, 31% 100%, 17% 97%, 8% 100%, 0 98%);
+  }
+}

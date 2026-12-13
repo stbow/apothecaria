@@ -1,0 +1,81 @@
+.patient {
+  background: light-dark(#fffdf5, #352c23);
+  color: var(--ink);
+  border: 0;
+  border-left: 4px solid var(--highlight);
+  border-radius: 2px;
+  box-shadow: 1px 3px 8px rgba(0,0,0,.25);
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  //reminder: the & symbol here is basically just filling in the parent -- .patient in this case
+  .col:nth-child(odd) > & {
+    transform: rotate(-.8deg);
+  }
+  .col:nth-child(even) > & {
+    transform: rotate(.8deg);
+  }
+
+  &:hover {
+    transform: rotate(0) translateY(-3px);
+    box-shadow: 2px 8px 14px rgba(0,0,0,.3);
+  }
+
+  &:target { //highlight the card when linked from a journal entry
+    outline: 2px dashed var(--accent);
+    outline-offset: 5px;
+  }
+
+  .card-header, .card-footer {
+    background: none;
+  }
+
+  .card-title {
+    padding-right: 6rem;
+    font-size: 1.9rem;
+    color: var(--accent);
+  }
+
+  .card-subtitle {
+    margin-bottom: .9rem;
+    font-style: italic;
+    opacity: .75;
+  }
+
+  &::before { //pushpin
+    content: "";
+    position: absolute; top: -.45rem; left: 50%;
+    width: .9rem; height: .9rem;
+    border-radius: 50%;
+    background: var(--highlight);
+    box-shadow: 0 2px 3px rgba(0,0,0,.35);
+    transform: translateX(-50%);
+  }
+
+  .stamp {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+.stamp {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  font: 700 .75rem "IBM Plex Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .8;
+
+  &.active {
+    color: light-dark(#a8502a, #cf7a52);
+  }
+  &.treated {
+    color: light-dark(#4f7a3a, #8fb070);
+  }
+  &.missed {
+    color: light-dark(#8a3b4a, #b0626f);
+  }
+}
