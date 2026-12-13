@@ -15,3 +15,28 @@
   |--recipes.html
   |--site.js
   |--styles.css
+
+## Usage
+
+### stamps
+
+classes = active, treated, missed
+
+## sass structure
+
+styles/
+├── main.scss
+├── _colors.scss  ← root, seasons, card paper, desk text
+├── page-setup/
+│   ├── _desk.scss ← header, body
+│   ├── _text.scss ← h2–h6, a, hr, tags, travel
+│   └── _paper.scss ← page, stitch
+├── navigation/
+│   ├── _ribbons.scss
+│   ├── _pager.scss ← includes .pager-off
+│   └── _index-page.scss
+└── cards/
+    ├── _recipe.scss ← includes the tape
+    ├── _patient.scss ← includes the pin and stamps
+    ├── _status.scss
+    └── _forage-list.scss
