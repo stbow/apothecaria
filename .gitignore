@@ -1,0 +1,15 @@
+_Materials/
+
+.DS_Store
+.localized
+__MACOSX/
+.AppleDouble
+.LSOverride
+Icon[]
+Thumbs.db
+
+# Visual Studio Code
+.vscode/*
+
+# Built Visual Studio Code Extensions
+*.vsix

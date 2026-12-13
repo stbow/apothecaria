@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=IBM+Plex+Mono&family=Caveat&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css" />
+  <title>Patient List</title>
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="">
+    <a href="index.html" class="btn btn-sm home-link"><i class="bi bi-house-fill"></i></a>
+    <h1 class="">Patient List</h1>
+    <button id="theme-toggle" class="btn btn-sm" aria-label="Toggle dark mode">
+      <i class="bi bi-circle-half"></i>
+    </button>
+  </header>
+  <main class="paper container">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <div class="col">
+        <div id="harben" class="patient card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-header">
+            <h2 class="card-title">Harben</h2>
+            <p class="card-subtitle">Farmer</p>
+          </div>
+          <div class="card-body">
+            <p class="card-text"><strong>Date:</strong> <a href="journal/spring-01.html">Spring, week 1</a></p>
+            <p class="card-text"><strong>Ailment:</strong> Druidic Madness</p>
+            <p class="card-text"><strong>Tags:</strong> <span class="tags">Senses <i class="bi bi-star-fill fs-xs"></i></span> <span class="tags">Magic <i class="bi bi-star-fill fs-xs"></i></span></p>
+          </div>
+          <div class="card-footer"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
