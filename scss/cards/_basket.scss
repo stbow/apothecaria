@@ -1,0 +1,39 @@
+@use '../defaults/fonts' as *;
+@use 'card-helper';
+
+.basket {
+  float: right;
+  max-width: 20rem;
+  background: color-mix(in srgb, var(--highlight) 25%, transparent);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+
+  .card-header {
+    padding: .25rem;
+    font-family: $font-note;
+    font-size: 1.2rem;
+    border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-body {
+    padding: .25rem;
+  }
+
+  .basket-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+
+    li {
+      font-family: $font-note;
+    }
+    .qty { font-family: $font-mono; font-size: .75rem; }
+  }
+}

@@ -1,5 +1,6 @@
 .recipe-card {
   position: relative;
+  margin: 1rem;
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
   border: 0;
@@ -7,9 +8,9 @@
   transform: rotate(-1deg);
   box-shadow: 1px 3px 8px rgba(0,0,0,.25);
 
-  .card-header, .card-footer {
-    background: none;
-  }
+  // .card-header, .card-footer {
+  //   background: none;
+  // }
 
   &::before { //the tape
     content: "";

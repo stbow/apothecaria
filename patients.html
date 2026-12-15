@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=IBM+Plex+Mono&family=Caveat&family=Shadows+Into+Light&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="styles.css" />
   <title>Patient List</title>
@@ -12,15 +12,15 @@
 </head>
 <body>
   <header class="">
-    <a href="index.html" class="btn btn-sm home-link"><i class="bi bi-house-fill"></i></a>
+    <a href="index.html" class="home-link"><i class="bi bi-house-fill"></i></a>
     <h1 class="">Patient List</h1>
-    <button id="theme-toggle" class="btn btn-sm" aria-label="Toggle dark mode">
+    <button id="theme-toggle" class="" aria-label="Toggle dark mode">
       <i class="bi bi-circle-half"></i>
     </button>
   </header>
-  <main class="paper container">
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-      <div class="col">
+  <main class="paper">
+    <div class="patient-grid">
+      <div class="">
         <div id="harben" class="patient card">
           <span class="stamp treated">Treated</span>
           <div class="card-header">
@@ -37,7 +37,7 @@
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="">
         <div id="george" class="patient card">
           <span class="stamp treated">Treated</span>
           <div class="card-header">
@@ -51,6 +51,23 @@
           </div>
           <div class="card-footer">
             <a href="journal/spring-02.html">Spring, week 2</a>
+          </div>
+        </div>
+      </div>
+      <div class="">
+        <div id="sarah" class="patient card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-header">
+            <h2 class="card-title">Sarah</h2>
+            <p class="card-subtitle">Child</p>
+          </div>
+          <div class="card-body">
+            <p class="card-text"><strong>Description:</strong> human, age 10.</p>
+            <p class="card-text"><strong>Ailment:</strong> Druidic Madness</p>
+            <p class="card-text"><strong>Tags:</strong> <span class="tags">Senses <i class="bi bi-star-fill"></i></span> <span class="tags">Magic <i class="bi bi-star-fill"></i></span></p>
+          </div>
+          <div class="card-footer">
+            <a href="journal/spring-03.html">Spring, week 3</a>
           </div>
         </div>
       </div>

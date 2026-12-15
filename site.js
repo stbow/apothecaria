@@ -5,7 +5,7 @@ root.dataset.bsTheme = localStorage.getItem('theme') ?? (systemDark ? 'dark' : '
 
 /* ---------- journal structure: the only part you edit as you go ---------- */
 const SEASONS = [
-  { id: 'spring', name: 'Spring', written: 3 },   // bump this when you add a week
+  { id: 'spring', name: 'Spring', written: 4 },   // bump this when you add a week
   { id: 'summer', name: 'Summer', written: 0 },
   { id: 'autumn', name: 'Autumn', written: 0 },
   { id: 'winter', name: 'Winter', written: 0 },

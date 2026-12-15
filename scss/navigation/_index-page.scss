@@ -1,4 +1,16 @@
-@use '../fonts' as *;
+@use '../defaults/fonts' as *;
+
+.index-season {
+  margin-bottom: 1.5rem;
+}
+
+.index-weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 0;
+  list-style: none;
+}
 
 .index-weeks a,
 .index-weeks .pager-off {
@@ -16,5 +28,15 @@
   &:hover {
     background: var(--accent);
     color: var(--paper);
+  }
+}
+
+.d-none {
+  display: none !important;
+}
+
+@media (min-width: 992px) {
+  .d-lg-flex {
+    display: flex !important;
   }
 }

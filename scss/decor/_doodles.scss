@@ -1,0 +1,19 @@
+.doodle {
+  width: 3rem;
+  height: 3rem;
+  fill: currentColor;
+  color: var(--highlight);   // blossom in spring, wine in autumn, etc.
+  opacity: .9;
+  pointer-events: none;
+  flex: none;
+}
+
+// floated into the text, like a stamp in the margin
+.doodle-float {
+  float: right;
+  margin: 0 0 .5rem 1rem;
+  transform: rotate(8deg);
+}
+
+// small inline one next to a heading
+h2 .doodle { width: 1em; height: 1em; vertical-align: -.1em; }

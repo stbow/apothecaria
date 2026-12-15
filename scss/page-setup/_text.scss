@@ -1,18 +1,6 @@
-@use '../fonts' as *;
+@use '../defaults/fonts' as *;
 
-hr {
-  border: 0;
-  opacity: 1;
-  text-align: center;
-  overflow: visible;
-  height: auto;
-
-  &::after {
-    content: "❦";
-    color: var(--highlight);
-    font-size: 1.4rem;
-  }
-}
+//TEXT is used for helper classes that change the text formatting from default
 
 .tags {
   color: var(--accent);
@@ -43,4 +31,12 @@ hr {
   font-style: italic;
   font-size: .95rem;
   opacity: .8;
+}
+
+.notes {
+  font-family: $font-note;
+}
+
+s, del {
+  text-decoration-thickness: 2px;
 }

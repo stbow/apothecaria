@@ -1,6 +1,14 @@
-@use 'colors';
+/*!
+ * Based on Bootstrap  v5.3.9 (https://getbootstrap.com/)
+ * Copyright 2011-2026 The Bootstrap Authors
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+ */
+
+@use 'defaults/colors';
+@use 'defaults/reset';
 
 @use 'page-setup/desk';
+@use 'decor/separators';
 @use 'page-setup/paper';
 @use 'page-setup/text';
 
@@ -12,3 +20,8 @@
 @use 'cards/patient';
 @use 'cards/status';
 @use 'cards/forage-list';
+@use 'cards/basket';
+
+@use 'decor/doodles';
+
+//TODO check whether i ever use .container without .paper in the html. if not, can remove .container from the _paper partial

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=IBM+Plex+Mono&family=Caveat&family=Shadows+Into+Light&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="styles.css" />
   <title>Recipes</title>
@@ -12,13 +12,13 @@
 </head>
 <body>
   <header class="">
-    <a href="index.html" class="btn btn-sm home-link"><i class="bi bi-house-fill"></i></a>
+    <a href="index.html" class="home-link"><i class="bi bi-house-fill"></i></a>
     <h1 class="">Recipe Book</h1>
-    <button id="theme-toggle" class="btn btn-sm" aria-label="Toggle dark mode">
+    <button id="theme-toggle" class="" aria-label="Toggle dark mode">
       <i class="bi bi-circle-half"></i>
     </button>
   </header>
-  <main class="paper container">
+  <main id="recipe-book" class="paper">
     <div id="cold-caps" class="recipe-card card m-3">
       <div class="card-header">
         <h3 class="card-title">Cold Caps Potion</h3>
@@ -41,6 +41,53 @@
       </div>
       <div class="card-footer">
         <p class="card-text">Sold to <a href="patients.html#harben">Harben</a> for 24 silver.</p>
+      </div>
+    </div>
+    <div id="shaver" class="recipe-card card m-3">
+      <div class="card-header">
+        <h3 class="card-title">Shaver Potion</h3>
+        <p class="card-subtitle">for Yeti Chest</p>
+      </div>
+      <div class="card-body">
+        <p class="card-text"><strong>Ingredients:</strong></p>
+        <ul>
+          <li>Gas Weed -- crush seeds and pulp</li>
+          <li>Mermaid's Gift -- boil algae</li>
+        </ul>
+        <p class="card-text"><strong>Description:</strong> drink</p>
+        <p class="card-text"><strong>Treats:</strong></p>
+        <p>
+          <span class="tags">Lungs <i class="bi bi-star-fill"></i></span>
+          <span class="tags">Hair <i class="bi bi-star-fill"></i></span>
+        </p>
+        <p class="card-text"><strong>Notes:</strong> Poison: 1 -- potion value decreased by 4 silver.</p>
+      </div>
+      <div class="card-footer">
+        <p class="card-text">Sold to <a href="patients.html#george">George</a> for 16 silver.</p>
+      </div>
+    </div>
+    <div id="anti-stone-circles" class="recipe-card card m-3">
+      <div class="card-header">
+        <h3 class="card-title">Anti Stone Circles Potion</h3>
+        <p class="card-subtitle">for <a href="patients.html#sarah">Druidic Madness</a></p>
+      </div>
+      <div class="card-body">
+        <p class="card-text"><strong>Ingredients:</strong></p>
+        <ul>
+          <li>Coffee Cap -- cap and stem, crushed and boiled</li>
+          <li>Glittersnow -- raw</li>
+        </ul>
+        <p class="card-text"><strong>Description:</strong> drink immediately</p>
+        <p class="card-text"><strong>Treats:</strong></p>
+        <p>
+          <span class="tags">Curse <i class="bi bi-star-fill"></i></span>
+          <span class="tags">Magic <i class="bi bi-star-fill"></i></span> 
+          <span class="tags">Senses <i class="bi bi-star-fill"></i></span>
+        </p>
+        <p class="card-text"><strong>Notes:</strong> Sweet: 1 -- potion value increased by 4 silver.</p>
+      </div>
+      <div class="card-footer">
+        <p class="card-text">Sold to <a href="patients.html#sarah">Sarah</a>['s father] for 24 silver.</p>
       </div>
     </div>
   </main>

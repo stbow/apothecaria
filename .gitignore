@@ -1,4 +1,6 @@
 _Materials/
+quick-ref.html
+ref-styles.css
 
 .DS_Store
 .localized
@@ -9,7 +11,7 @@ Icon[]
 Thumbs.db
 
 # Visual Studio Code
-.vscode/*
+.vscode/
 
 # Built Visual Studio Code Extensions
 *.vsix
