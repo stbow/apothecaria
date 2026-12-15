@@ -7,25 +7,89 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=IBM+Plex+Mono&family=Caveat&family=Shadows+Into+Light&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js"></script>
 </head>
 <body>
   <header class="">
-    <a href="../index.html" class="btn btn-sm home-link"><i class="bi bi-house-fill"></i></a>
+    <a href="../index.html" class="home-link"><i class="bi bi-house-fill"></i></a>
     <h1 class="">Journal</h1>
-    <button id="theme-toggle" class="btn btn-sm" aria-label="Toggle dark mode">
+    <button id="theme-toggle" class="" aria-label="Toggle dark mode">
       <i class="bi bi-circle-half"></i>
     </button>
   </header>
 
   <nav class="ribbons" aria-label="Seasons"></nav>
 
-  <main class="paper container">
+  <main class="paper">
     <h2 class="mb-3">Spring, Week 3</h2>
-    <!-- JOURNAL ENTRY -->
+    <p><a href="../patients.html#sarah">Sarah's</a> parents brought her in for a consult because they heard about my treatment for <a href="../patients.html#harbin">Harbin</a>, and Sarah has the same thing. My niece is also with me for a bit, so she is going to help me with this patient! I'm very excited!</p>
+    <p>Sarah was putting stones in circles of course, which her parents were generally fine with. Apparently it was just funny when she was standing up her french fries during dinner (I've seen pictures of a remarkably good to-scale representation of Stonehenge made from french fries and ketchup) but I'm told she started to pull up the family porch so she could use the bricks.</p>
+    <p>Druidic Madness -- <span class="tags">Senses <i class="bi bi-star-fill"></i></span> and <span class="tags">Magic <i class="bi bi-star-fill"></i></span>. Glittersnow will treat <span class="tags">curse</span> and <span class="tags">magic</span>, and Coffee Cap will treat <span class="tags">senses</span>. Both can be found in the forest so we won't have to check multiple locations.</p>
+    <div class="forage-list card">
+      <div class="card-header">
+        <h5 class="card-title">Forage List</h5>
+      </div>
+      <div class="card-body">
+        <ul class="card-text">
+          <li class="">Glittersnow -- forest (9)</li>
+          <li class="">Coffee Cap -- forest (4)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="travel"><i class="bi bi-signpost-split"></i> Traveling to Glimmerwood Grove for ingredients.</p>
+    <p>We ran across a druid (fitting) who told us about the location of some coffee cap. He was very nice and helpful, and very sweet to my niece. We found the coffee cap and are ready to look for glittersnow.</p>
+    <hr>
+    <p>While we were walking, we were hit by some fairies (highwayman fairies? are those a thing?) who stole our basket and ran off! As they were running, they dropped something that turned out to be our Coffee Cap. No basket, but we still have what we need. We found a patch of Glittersnow, but just as we went to grab it, the patch melted into nothing before our eyes!</p>
+    <p>While looking for more glittersnow, we ran into our friendly druid again. My niece remembered to ask his name this time -- Leaf. He really seemed to like chatting with her. He couldn't help us with our Glittersnow because it's not a plant (his specialty), but did point out a patch of Wild Rose, so we grabbed some of that. Might come in handy later.</p>
+    <p>We ended up in a beautiful courtyard -- pretty blue bricks and moss, with a golden throne in the middle. ON it was sitting an elf, who introduced himself as Lord Theodmon Virsys. He asked for a gift in exchange for a story. Gloria had a bracelet and offered it up. Lord Theodmon was thrilled and told us about how Glittersnow thrives. It was discovered by a witch ("a lot like yourselves, you know"). She found it on the top of a snowy tree-covered mountain, and took samples for testing to discover the magical properties, and developed the uses and best practices for this reagent.</p>
+    <p>Gloria and I returned to the village and brewed up the potion for Sarah.</p>
+    <div id="anti-stone-circles" class="recipe-card card">
+      <div class="card-header">
+        <h3 class="card-title">Anti Stone Circles Potion</h3>
+        <p class="card-subtitle">for <a href="../patients.html#sarah">Druidic Madness</a></p>
+      </div>
+      <div class="card-body">
+        <p class="card-text"><strong>Ingredients:</strong></p>
+        <ul>
+          <li>Coffee Cap -- cap and stem, crushed and boiled</li>
+          <li>Glittersnow -- raw</li>
+        </ul>
+        <p class="card-text"><strong>Description:</strong> drink immediately</p>
+        <p class="card-text"><strong>Treats:</strong></p>
+        <p>
+          <span class="tags">Curse <i class="bi bi-star-fill"></i></span>
+          <span class="tags">Magic <i class="bi bi-star-fill"></i></span> 
+          <span class="tags">Senses <i class="bi bi-star-fill"></i></span>
+        </p>
+        <p class="card-text"><strong>Notes:</strong> Sweet: 1 -- potion value increased by 4 silver.</p>
+      </div>
+      <div class="card-footer">
+        <p class="card-text">Sold to <a href="../patients.html#sarah">Sarah</a>['s father] for 24 silver.</p>
+      </div>
+    </div>
+    <div class="status card">
+      <div class="card-header">
+        Status
+      </div>
+      <div class="card-body">
+        <ul class="card-text">
+          <li class="">Reputation: <span class="font-monospace">9</span></li>
+          <li class="">Silver: <span class="font-monospace">64</span></li>
+        </ul>
+      </div>
+    </div>
+    <p>I've been doing some reading about <a href="spring-02.html">B&#225;s B&#225;ta</a> and all the sources I've found refer to it as a "peaceful guardian" as opposed to, you know, a terrifying monster haunting local bodies of water. The more I read, the more I'm becoming convinced that the behavior I saw is atypical for the creature. And I'd be cranky too if I had a tooth rotting out of my head. I can't exactly recommend a dentist to go examine it, but I'm really starting to wonder if I can find something that will help.</p>
+    <p>[Noting for future reference] some reagents that will treat teeth:</p>
+    <ul>
+      <li>Shieldcap -- forest (2)</li>
+      <li>Rat spit -- forest (4) or dungeon (2)</li>
+      <li>Dentist crab -- loch (8)</li>
+      <li>Milkstone -- can't collect without a wand</li>
+      <li>Skeleton dust -- dungeon (5)</li>
+    </ul>
   </main>
 
   <nav class="journal-pager" aria-label="Entries"></nav>
