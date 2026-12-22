@@ -37,6 +37,28 @@
   font-family: $font-note;
 }
 
+.delta {
+  font-family: 'IBM Plex Mono', monospace; font-size: .7rem;
+
+  &.up {
+    color: var(--accent);
+  }
+
+  &.down {
+    color: light-dark(#58151c, #ea868f);
+  }
+}
+
 s, del {
   text-decoration-thickness: 2px;
+}
+
+.float-right {
+  float: right;
+  margin-left: 1rem;
+}
+
+.float-left {
+  float:left;
+  margin-right: 1rem;
 }

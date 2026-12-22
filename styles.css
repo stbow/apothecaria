@@ -311,8 +311,29 @@ hr::after {
   font-family: "Shadows Into Light", cursive;
 }
 
+.delta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+}
+.delta.up {
+  color: var(--accent);
+}
+.delta.down {
+  color: light-dark(#58151c, #ea868f);
+}
+
 s, del {
   text-decoration-thickness: 2px;
+}
+
+.float-right {
+  float: right;
+  margin-left: 1rem;
+}
+
+.float-left {
+  float: left;
+  margin-right: 1rem;
 }
 
 .index-season {
@@ -606,7 +627,6 @@ s, del {
 }
 
 .basket {
-  float: right;
   max-width: 20rem;
   background: color-mix(in srgb, var(--highlight) 25%, transparent);
   border: 1px solid var(--accent);
@@ -623,15 +643,12 @@ s, del {
   justify-content: center;
 }
 .basket .card-body {
-  padding: 0.25rem;
+  padding: 0.25rem 0.5rem;
 }
 .basket .basket-items {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
 }
 .basket .basket-items li {
   font-family: "Shadows Into Light", cursive;
@@ -639,6 +656,50 @@ s, del {
 .basket .basket-items .qty {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.75rem;
+}
+
+.stock summary {
+  font-size: 1.4rem;
+  text-align: center;
+  cursor: pointer;
+}
+.stock .stock-shelf {
+  list-style: none;
+  padding: 0 0 0.5rem;
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.9rem 0.6rem;
+}
+.stock .jar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0.4rem 0.3rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 0.25rem;
+  color: var(--ink);
+}
+.stock .jar::after {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: -0.3rem;
+  bottom: -0.5rem;
+  height: 0.35rem;
+  background: color-mix(in srgb, var(--desk) 80%, var(--ink));
+  border-radius: 1px;
+}
+.stock .jar-name {
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.stock .jar-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.1rem;
 }
 
 .doodle {

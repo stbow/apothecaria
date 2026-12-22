@@ -1,0 +1,50 @@
+.stock {
+  summary {
+    //font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .stock-shelf {
+    list-style: none;
+    padding: 0 0 .5rem;
+    margin: 0 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: .9rem .6rem;
+  }
+
+  .jar {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: .4rem .3rem;
+    background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    border-radius: .25rem;
+    color: var(--ink);
+
+    // the shelf plank under each jar
+    &::after {
+      content: "";
+      position: absolute;
+      left: -.3rem; right: -.3rem; bottom: -.5rem;
+      height: .35rem;
+      background: color-mix(in srgb, var(--desk) 80%, var(--ink));
+      border-radius: 1px;
+    }
+  }
+
+  .jar-name {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .jar-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.1rem;
+  }
+}
