@@ -1,0 +1,16 @@
+table {
+  border-collapse: collapse;
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  padding: .5rem .5rem;
+
+  th, td {
+    padding: .25rem;
+    border: 1px solid var(--accent);
+  }
+
+  th {
+    text-align: inherit;
+    border-bottom: 2px solid var(--highlight);
+  }
+}

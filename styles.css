@@ -153,21 +153,6 @@ svg {
   vertical-align: middle;
 }
 
-table {
-  border-collapse: collapse;
-}
-
-thead,
-tbody,
-tfoot,
-tr,
-td,
-th {
-  border-color: inherit;
-  border-style: solid;
-  border-width: 0;
-}
-
 button {
   border-radius: 0;
   margin: 0;
@@ -334,6 +319,21 @@ s, del {
 .float-left {
   float: left;
   margin-right: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  padding: 0.5rem 0.5rem;
+}
+table th, table td {
+  padding: 0.25rem;
+  border: 1px solid var(--accent);
+}
+table th {
+  text-align: inherit;
+  border-bottom: 2px solid var(--highlight);
 }
 
 .index-season {
