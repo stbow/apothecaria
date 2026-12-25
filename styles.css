@@ -10,8 +10,13 @@
   --desk: light-dark(#5a4632, #1f1a16);
   --paper: light-dark(#f3eddc, #25221f);
   --ink: light-dark(#33302b, #e6d9bd);
+  --ink-muted: light-dark(#554e43, #b5a98f);
   --accent: light-dark(#3d4a7a, #8d9bd1);
   --highlight: light-dark(#b8923a, #d0aa55);
+  --rule-green: light-dark(#8fb0a9, #47605b);
+  --rule-major: light-dark(#9e4f47, #b0685f);
+  --revenue-ink: light-dark(#2f3a63, #aab6e0);
+  --expense-ink: light-dark(#6e2620, #e39a90);
 }
 
 :root[data-bs-theme=light] {
@@ -321,17 +326,17 @@ s, del {
   margin-right: 1rem;
 }
 
-table {
+table.list {
   border-collapse: collapse;
   background-color: transparent;
   border: 1px solid var(--accent);
   padding: 0.5rem 0.5rem;
 }
-table th, table td {
+table.list th, table.list td {
   padding: 0.25rem;
   border: 1px solid var(--accent);
 }
-table th {
+table.list th {
   text-align: inherit;
   border-bottom: 2px solid var(--highlight);
 }
@@ -658,6 +663,9 @@ table th {
   font-size: 0.75rem;
 }
 
+.stock {
+  margin-top: 3rem;
+}
 .stock summary {
   font-size: 1.4rem;
   text-align: center;
@@ -722,6 +730,166 @@ h2 .doodle {
   width: 1em;
   height: 1em;
   vertical-align: -0.1em;
+}
+
+.ledger-sheet {
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--paper);
+  border: 1px solid #bfb399;
+  box-shadow: 0 2px 6px rgba(35, 32, 28, 0.14), inset 0 0 40px rgba(185, 169, 136, 0.28);
+  padding: 2rem 2.25rem 2.5rem;
+  font-family: "Lora", serif;
+}
+.ledger-sheet h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: 0.14em;
+  font-family: "Lora", serif;
+  text-transform: uppercase;
+  font-weight: normal;
+}
+.ledger-sheet h3 {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  font-family: "Lora", serif;
+  text-transform: uppercase;
+  font-weight: normal;
+}
+.ledger-sheet .ledger-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 3px double var(--rule-major);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+.ledger-sheet .ledger-meta {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .flex-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ledger-sheet {
+    flex: none;
+    width: 100%;
+  }
+}
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+table.ledger th {
+  font-size: 0.72rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  padding: 0.45rem 0.4rem;
+  border-top: 2px solid var(--rule-major);
+  border-bottom: 3px double var(--rule-major);
+  text-align: center;
+}
+table.ledger tbody td, table.ledger tfoot td {
+  height: 1.95rem;
+  vertical-align: bottom;
+}
+table.ledger tbody td {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.96rem;
+  border-bottom: 1px solid var(--rule-green);
+}
+table.ledger tbody tr:nth-child(4n) td {
+  background-color: rgba(143, 176, 169, 0.11);
+}
+table.ledger .ledger-note {
+  font-style: italic;
+  color: var(--ink-muted);
+  padding-left: 1.6rem;
+}
+table.ledger tfoot td {
+  border-top: 2px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  font-weight: bold;
+  padding-top: 0.45rem;
+  padding-bottom: 0.4rem;
+}
+
+.col-name, .col-stars {
+  border-right: 1px solid var(--rule-green);
+}
+
+.col-tags {
+  border-right: 3px double var(--rule-major);
+}
+
+.col-delta {
+  text-align: center;
+  border-right: 1px solid var(--rule-green);
+}
+
+.col-qty {
+  text-align: center;
+  border-left: 3px double var(--rule-green);
+}
+
+.col-date {
+  text-align: right;
+}
+
+.col-desc {
+  text-align: left;
+  border-left: 3px double var(--rule-major);
+  padding-left: 0.7rem;
+}
+
+.col-revenue {
+  text-align: right;
+  border-left: 3px double var(--rule-green);
+  color: var(--revenue-ink);
+}
+
+.col-expense {
+  text-align: right;
+  border-left: 1px solid var(--rule-green);
+  color: var(--expense-ink);
+}
+
+.col-balance {
+  text-align: right;
+  border-left: 1px solid var(--rule-green);
+}
+
+.col-rep {
+  text-align: center;
+  border-left: 3px double var(--rule-major);
+}
+
+.ledger-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1rem auto 2rem;
+  padding: 0 0.5rem;
+  color: #efe3c8;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+}
+.ledger-pager a {
+  color: inherit;
+  text-decoration: none;
+}
+.ledger-pager a:hover {
+  text-decoration: underline;
 }
 
 /*# sourceMappingURL=styles.css.map */
