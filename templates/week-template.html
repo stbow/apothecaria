@@ -27,6 +27,90 @@
   <main class="paper">
     <h2 class="mb-3">XXXSEASON, Week XXXWEEK</h2>
     <!-- JOURNAL ENTRY -->
+    <p></p>
+    
+    <!-- AILMENT AND REAGENTS LIST -->
+    <p>AILMENT -- <span class="tags">TAG <i class="bi bi-star-fill"></i></span> and <span class="tags">TAG <i class="bi bi-star-fill"></i></span></p>
+    <ul class="notes">
+      <li>REAGENT - TYPE - LOC # - TAGS - NOTES</li>
+    </ul>
+
+    <!-- TRAVEL NOTE -->
+    <p class="travel"><i class="bi bi-signpost-split"></i> TRAVEL</p>
+
+    <!-- FORAGE LIST -->
+    <div class="forage-list card">
+      <div class="card-header">
+        <h5 class="card-title">Forage List</h5>
+      </div>
+      <div class="card-body">
+        <ul class="card-text">
+          <li class="">REAGENT -- LOC (#)</li>
+          <li class="">REAGENT -- LOC (#)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BASKET CARD -->
+    <aside class="basket card float-right">
+      <div class="card-header">
+        <i class="bi bi-basket" aria-hidden="true"></i> Basket
+      </div>
+      <div class="card-body">
+        <ul class="basket-items">
+          <li data-item="item">ITEM <span class="qty">&times;#</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- RECIPE CARD -->
+    <div id="ID" class="recipe-card card">
+      <div class="card-header">
+        <h3 class="card-title">TITLE</h3>
+        <p class="card-subtitle">for <a href="../patients.html#PATIENT">AILMENT</a></p>
+      </div>
+      <div class="card-body">
+        <p class="card-text"><strong>Description:</strong> </p>
+        <p class="card-text"><strong>Preparation:</strong></p>
+        <ul>
+          <li>Ingredients
+            <ul>
+              <li>REAGENT -- INSTRUCTIONS</li>
+              <li>REAGENT -- INSTRUCTIONS</li>
+            </ul>
+          </li>
+          <li>PREP_INSTRUCTIONS</li>
+          <li>PREP_INSTRUCTIONS</li>
+        </ul>
+        <p class="card-text"><strong>Usage:</strong> USAGE_INSTRUCTIONS</p>
+        <p class="card-text"><strong>Treats:</strong></p>
+        <p>
+          <span class="tags">TAG <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+          <span class="tags">TAG <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span> 
+        </p>
+        <p class="card-text"><strong>Notes:</strong> NOTES</p>
+      </div>
+      <div class="card-footer">
+        <p class="card-text">Sold to <a href="../patients.html#PATIENT">PATIENT</a> for ## silver.</p>
+      </div>
+    </div>
+
+    <!-- SHOP STOCK DISPLAY -->
+    <details class="stock" open>
+      <summary>Shop stock, end of week</summary>
+      <h3>Ingredients</h3>
+      <ul class="stock-shelf">
+        <li class="jar" data-item="REAGENT">
+          <span class="jar-name">REAGENT</span>
+          <span class="jar-count">#</span>
+          <span class="delta up">+#</span>
+        </li>
+      </ul>
+      <h3>Potions</h3>
+      <ul class="stock-shelf">
+
+      </ul>
+    </details>
   </main>
 
   <nav class="journal-pager" aria-label="Entries"></nav>
