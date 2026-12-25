@@ -1,0 +1,170 @@
+@use '../defaults/fonts' as *;
+
+.ledger-sheet {
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--paper);
+  border: 1px solid #bfb399;
+  box-shadow:
+    0 2px 6px rgba(35, 32, 28, 0.14),
+    inset 0 0 40px rgba(185, 169, 136, 0.28);
+  padding: 2rem 2.25rem 2.5rem;
+  font-family: $font-serif;
+
+  h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.14em;
+    font-family: $font-serif;
+    text-transform: uppercase;
+    font-weight: normal;
+  }
+
+  h3 {
+    margin: .8rem 0;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    font-family: $font-serif;
+    text-transform: uppercase;
+    font-weight: normal;
+  }
+
+  .ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 3px double var(--rule-major);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ledger-meta {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (max-width: 768px) {
+  .flex-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ledger-sheet {
+    flex: none;
+    width: 100%;
+  }
+}
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    font-size: 0.72rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    padding: 0.45rem 0.4rem;
+    border-top: 2px solid var(--rule-major);
+    border-bottom: 3px double var(--rule-major);
+    text-align: center;
+  }
+
+  tbody td, tfoot td {
+    height: 1.95rem;
+    vertical-align: bottom;
+  }
+
+  tbody td {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.96rem;
+    border-bottom: 1px solid var(--rule-green);
+  }
+
+  // green tint every 4th row
+  tbody tr:nth-child(4n) td {
+    background-color: rgba(143, 176, 169, 0.11);
+  }
+
+  .ledger-note {
+    font-style: italic;
+    color: var(--ink-muted);
+    padding-left: 1.6rem;
+  }
+
+  tfoot td {
+    border-top: 2px solid var(--ink);
+    border-bottom: 3px double var(--ink);
+    font-weight: bold;
+    padding-top: 0.45rem;
+    padding-bottom: 0.4rem;
+  }
+}
+
+// column rules for ledger tables
+.col-name, .col-stars {
+  border-right: 1px solid var(--rule-green);
+}
+.col-tags {
+  border-right: 3px double var(--rule-major);
+}
+.col-delta {
+  text-align: center;
+  border-right: 1px solid var(--rule-green);
+}
+.col-qty {
+  text-align: center;
+  border-left: 3px double var(--rule-green);
+}
+.col-date {
+  text-align: right;
+}
+.col-desc  {
+  text-align: left;
+  border-left: 3px double var(--rule-major);
+  padding-left: 0.7rem;
+}
+.col-revenue {
+  text-align: right;
+  border-left: 3px double var(--rule-green);
+  color: var(--revenue-ink);
+}
+.col-expense {
+  text-align: right;
+  border-left: 1px solid var(--rule-green);
+  color: var(--expense-ink);
+}
+.col-balance {
+  text-align: right;
+  border-left: 1px solid var(--rule-green);
+}
+.col-rep {
+  text-align: center;
+  border-left: 3px double var(--rule-major);
+}
+
+.ledger-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  // max-width: 44rem;
+  margin: 1rem auto 2rem;
+  padding: 0 .5rem;
+  color: #efe3c8;
+  font-family: $font-hand;
+  font-size: 1.4rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

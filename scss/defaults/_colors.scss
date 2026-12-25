@@ -4,8 +4,13 @@
   --desk:      light-dark(#5a4632, #1f1a16);
   --paper:     light-dark(#f3eddc, #25221f);
   --ink:       light-dark(#33302b, #e6d9bd);
+  --ink-muted: light-dark(#554e43, #b5a98f);
   --accent:    light-dark(#3d4a7a, #8d9bd1);
   --highlight: light-dark(#b8923a, #d0aa55);
+  --rule-green: light-dark(#8fb0a9, #47605b);
+  --rule-major: light-dark(#9e4f47, #b0685f);
+  --revenue-ink: light-dark(#2f3a63, #aab6e0);
+  --expense-ink: light-dark(#6e2620, #e39a90);
 }
 
 :root[data-bs-theme="light"] { color-scheme: light; }
