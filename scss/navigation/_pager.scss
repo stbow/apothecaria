@@ -4,7 +4,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  max-width: 44rem;
+  max-width: var(--paper-w);
   margin: 1rem auto 2rem;
   padding: 0 .5rem;
   color: #efe3c8;

@@ -1,0 +1,21 @@
+// column rules for patient list table
+#patient-list {
+  .col-name {
+    border-right: 3px double var(--rule-major);
+  }
+  .col-ailment {
+    border-right: 1px solid var(--rule-green);
+  }
+  .col-notes {
+    border-right: 1px solid var(--rule-green);
+  }
+  .col-entry {
+    border-right: 3px double var(--rule-green);
+  }
+  .col-outcome {
+    text-align: center;
+    .stamp {
+      transform: rotate(-1deg);
+    }
+  }
+}

@@ -5,7 +5,8 @@
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
 :root {
-  --paper-w: 44rem;
+  --paper-w: 48rem;
+  --wide-w: min(90%, 70rem);
   color-scheme: light dark;
   --desk: light-dark(#5a4632, #1f1a16);
   --paper: light-dark(#f3eddc, #25221f);
@@ -267,6 +268,18 @@ hr::after {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
+@media (min-width: 992px) {
+  .paper.spread {
+    max-width: var(--wide-w);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-items: start;
+    padding: 2.5rem 3rem;
+    background: linear-gradient(var(--accent) 55%, transparent 0) center top/2px 14px repeat-y, linear-gradient(90deg, transparent calc(50% - 2.5rem), rgba(0, 0, 0, 0.14) 50%, transparent calc(50% + 2.5rem)), var(--paper);
+  }
+}
+
 .tags {
   color: var(--accent);
   font-style: italic;
@@ -326,209 +339,6 @@ s, del {
   margin-right: 1rem;
 }
 
-table.list {
-  border-collapse: collapse;
-  background-color: transparent;
-  border: 1px solid var(--accent);
-  padding: 0.5rem 0.5rem;
-}
-table.list th, table.list td {
-  padding: 0.25rem;
-  border: 1px solid var(--accent);
-}
-table.list th {
-  text-align: inherit;
-  border-bottom: 2px solid var(--highlight);
-}
-
-.index-season {
-  margin-bottom: 1.5rem;
-}
-
-.index-weeks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-left: 0;
-  list-style: none;
-}
-
-.index-weeks a,
-.index-weeks .pager-off {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  color: var(--accent);
-  text-decoration: none;
-  font-family: "Caveat", cursive;
-  font-size: 1.3rem;
-}
-.index-weeks a:hover,
-.index-weeks .pager-off:hover {
-  background: var(--accent);
-  color: var(--paper);
-}
-
-.d-none {
-  display: none !important;
-}
-
-@media (min-width: 992px) {
-  .d-lg-flex {
-    display: flex !important;
-  }
-}
-.ribbons {
-  --ribbon-w: 7rem;
-  --peek: 2rem;
-  --tuck: 1rem;
-  position: fixed;
-  top: 7rem;
-  left: calc(50% + var(--paper-w) / 2);
-  z-index: 0;
-  flex-direction: column;
-  gap: 0.6rem;
-  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35));
-}
-
-.ribbon {
-  display: block;
-  width: var(--ribbon-w);
-  padding: 0.45rem 1.4rem 0.45rem calc(var(--tuck) + 0.5rem);
-  background: var(--c);
-  color: #fff;
-  font-family: "Caveat", cursive;
-  font-size: 1.3rem;
-  text-decoration: none;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 50%, 100% 100%, 0 100%);
-  transform: translateX(calc(var(--peek) - var(--ribbon-w)));
-  transition: transform 0.2s ease;
-}
-.ribbon:hover, .ribbon:focus-visible, .ribbon[aria-current] {
-  transform: translateX(calc(var(--tuck) * -1));
-}
-.ribbon[data-season=spring] {
-  --c: #c9a0b8;
-}
-.ribbon[data-season=summer] {
-  --c: #7aa05a;
-}
-.ribbon[data-season=autumn] {
-  --c: #8a3b4a;
-}
-.ribbon[data-season=winter] {
-  --c: #7d6b8f;
-}
-
-.journal-pager {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  max-width: 44rem;
-  margin: 1rem auto 2rem;
-  padding: 0 0.5rem;
-  color: #efe3c8;
-  font-family: "Caveat", cursive;
-  font-size: 1.4rem;
-}
-.journal-pager a {
-  color: inherit;
-  text-decoration: none;
-}
-.journal-pager a:hover {
-  text-decoration: underline;
-}
-
-.pager-off {
-  opacity: 0.4;
-}
-
-.recipe-card {
-  position: relative;
-  margin: 1rem;
-  background: light-dark(#fffdf5, #352c23);
-  color: var(--ink);
-  border: 0;
-  border-top: 3px solid #b5483a;
-  transform: rotate(-1deg);
-  box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
-}
-.recipe-card::before {
-  content: "";
-  position: absolute;
-  top: -0.8rem;
-  left: 50%;
-  width: 6rem;
-  height: 1.6rem;
-  transform: translateX(-50%) rotate(-2deg);
-  background: rgba(230, 215, 160, 0.55);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-}
-
-.patient-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: 1fr;
-}
-@media (min-width: 768px) {
-  .patient-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.patient {
-  background: light-dark(#fffdf5, #352c23);
-  color: var(--ink);
-  border: 0;
-  border-left: 4px solid var(--highlight);
-  border-radius: 2px;
-  box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.patient-grid > :nth-child(odd) > .patient {
-  transform: rotate(-0.8deg);
-}
-.patient-grid > :nth-child(even) > .patient {
-  transform: rotate(0.8deg);
-}
-.patient:hover {
-  transform: rotate(0) translateY(-3px);
-  box-shadow: 2px 8px 14px rgba(0, 0, 0, 0.3);
-}
-.patient:target {
-  outline: 2px dashed var(--accent);
-  outline-offset: 5px;
-}
-.patient .card-title {
-  padding-right: 6rem;
-  font-size: 1.9rem;
-  color: var(--accent);
-}
-.patient .card-subtitle {
-  font-style: italic;
-  opacity: 0.75;
-}
-.patient::before {
-  content: "";
-  position: absolute;
-  top: -0.45rem;
-  left: 50%;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: var(--highlight);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
-  transform: translateX(-50%);
-}
-.patient .stamp {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-}
-
 .stamp {
   display: inline-block;
   padding: 0.1rem 0.5rem;
@@ -550,186 +360,19 @@ table.list th {
   color: light-dark(#8a3b4a, #b0626f);
 }
 
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background-clip: border-box;
-  border-radius: 0.375rem;
-}
-
-.card-header {
-  border-bottom: 1px dashed color-mix(in oklab, var(--accent), white 20%);
-  padding: 0.5rem 1rem;
-}
-
-.card-title, .card-subtitle {
-  margin: 0;
-}
-
-.card-body {
-  flex: 1 1 auto;
-  padding: 1rem;
-}
-
-.card-text:last-child {
-  margin-bottom: 0;
-}
-
-.card-footer {
-  padding: 0.5rem 1rem;
-  border-top: 1px dashed color-mix(in oklab, var(--accent), white 20%);
-}
-
-.status {
-  position: relative;
-  float: right;
-  max-width: 11rem;
-  background: light-dark(#f7e27a, #8a7a2f);
-  color: light-dark(#3b3226, #f3ead0);
-  border: 0;
-  border-radius: 0;
-  margin: 0 0 1rem 1rem;
-  transform: rotate(2.5deg);
-  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.25);
-  font-family: "Shadows Into Light", cursive;
-}
-.status .card-header {
-  border: 0;
-}
-.status .card-body {
-  padding-top: 0;
-}
-.status::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1.2rem;
-  height: 1.2rem;
-  background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.18) 50%);
-}
-
-.forage-list {
-  float: right;
-  max-width: 15rem;
-  background: none;
-  border: 0;
-  margin: 0 0 1rem 1rem;
-  font-family: "Shadows Into Light", cursive;
-  background: light-dark(#e9dcc0, #3a3026);
-  clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 3%, 52% 0, 66% 2%, 80% 0, 92% 3%, 100% 1%, 100% 97%, 91% 100%, 78% 97%, 62% 100%, 47% 98%, 31% 100%, 17% 97%, 8% 100%, 0 98%);
-  transform: rotate(-2deg);
-  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3));
-}
-.forage-list .card-header {
-  font-size: 1.3rem;
-  border: 0;
-}
-.forage-list .card-body {
-  padding: 0 0.5rem 1rem;
-}
-
-.basket {
-  max-width: 20rem;
-  background: color-mix(in srgb, var(--highlight) 25%, transparent);
+table.list {
+  border-collapse: collapse;
+  background-color: transparent;
   border: 1px solid var(--accent);
-  color: var(--ink);
+  padding: 0.5rem 0.5rem;
 }
-.basket .card-header {
+table.list th, table.list td {
   padding: 0.25rem;
-  font-family: "Shadows Into Light", cursive;
-  font-size: 1.2rem;
-  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid var(--accent);
 }
-.basket .card-body {
-  padding: 0.25rem 0.5rem;
-}
-.basket .basket-items {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.basket .basket-items li {
-  font-family: "Shadows Into Light", cursive;
-}
-.basket .basket-items .qty {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-}
-
-.stock {
-  margin-top: 3rem;
-}
-.stock summary {
-  font-size: 1.4rem;
-  text-align: center;
-  cursor: pointer;
-}
-.stock .stock-shelf {
-  list-style: none;
-  padding: 0 0 0.5rem;
-  margin: 0 0 1rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-  gap: 0.9rem 0.6rem;
-}
-.stock .jar {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  padding: 0.4rem 0.3rem;
-  background: var(--paper);
-  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-  border-radius: 0.25rem;
-  color: var(--ink);
-}
-.stock .jar::after {
-  content: "";
-  position: absolute;
-  left: -0.3rem;
-  right: -0.3rem;
-  bottom: -0.5rem;
-  height: 0.35rem;
-  background: color-mix(in srgb, var(--desk) 80%, var(--ink));
-  border-radius: 1px;
-}
-.stock .jar-name {
-  font-family: "Caveat", cursive;
-  font-size: 1.15rem;
-  line-height: 1.1;
-  text-align: center;
-}
-.stock .jar-count {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 1.1rem;
-}
-
-.doodle {
-  width: 3rem;
-  height: 3rem;
-  fill: currentColor;
-  color: var(--highlight);
-  opacity: 0.9;
-  pointer-events: none;
-  flex: none;
-}
-
-.doodle-float {
-  float: right;
-  margin: 0 0 0.5rem 1rem;
-  transform: rotate(8deg);
-}
-
-h2 .doodle {
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.1em;
+table.list th {
+  text-align: inherit;
+  border-bottom: 2px solid var(--highlight);
 }
 
 .ledger-sheet {
@@ -890,6 +533,392 @@ table.ledger tfoot td {
 }
 .ledger-pager a:hover {
   text-decoration: underline;
+}
+
+#patient-list .col-name {
+  border-right: 3px double var(--rule-major);
+}
+#patient-list .col-ailment {
+  border-right: 1px solid var(--rule-green);
+}
+#patient-list .col-notes {
+  border-right: 1px solid var(--rule-green);
+}
+#patient-list .col-entry {
+  border-right: 3px double var(--rule-green);
+}
+#patient-list .col-outcome {
+  text-align: center;
+}
+#patient-list .col-outcome .stamp {
+  transform: rotate(-1deg);
+}
+
+.index-season {
+  margin-bottom: 1.5rem;
+}
+
+.index-weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.index-weeks a,
+.index-weeks .pager-off {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  text-decoration: none;
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+}
+.index-weeks a:hover,
+.index-weeks .pager-off:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.d-none {
+  display: none !important;
+}
+
+@media (min-width: 992px) {
+  .d-lg-flex {
+    display: flex !important;
+  }
+}
+.ribbons {
+  --ribbon-w: 7rem;
+  --peek: 2rem;
+  --tuck: 1rem;
+  position: fixed;
+  top: 7rem;
+  left: calc(50% + var(--paper-w) / 2);
+  z-index: 0;
+  flex-direction: column;
+  gap: 0.6rem;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.ribbon {
+  display: block;
+  width: var(--ribbon-w);
+  padding: 0.45rem 1.4rem 0.45rem calc(var(--tuck) + 0.5rem);
+  background: var(--c);
+  color: #fff;
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 50%, 100% 100%, 0 100%);
+  transform: translateX(calc(var(--peek) - var(--ribbon-w)));
+  transition: transform 0.2s ease;
+}
+.ribbon:hover, .ribbon:focus-visible, .ribbon[aria-current] {
+  transform: translateX(calc(var(--tuck) * -1));
+}
+.ribbon[data-season=spring] {
+  --c: #c9a0b8;
+}
+.ribbon[data-season=summer] {
+  --c: #7aa05a;
+}
+.ribbon[data-season=autumn] {
+  --c: #8a3b4a;
+}
+.ribbon[data-season=winter] {
+  --c: #7d6b8f;
+}
+
+.journal-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: var(--paper-w);
+  margin: 1rem auto 2rem;
+  padding: 0 0.5rem;
+  color: #efe3c8;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+}
+.journal-pager a {
+  color: inherit;
+  text-decoration: none;
+}
+.journal-pager a:hover {
+  text-decoration: underline;
+}
+
+.pager-off {
+  opacity: 0.4;
+}
+
+.recipe-card {
+  position: relative;
+  margin: 1rem;
+  background: light-dark(#fffdf5, #352c23);
+  color: var(--ink);
+  border: 0;
+  border-top: 3px solid #b5483a;
+  transform: rotate(-1deg);
+  box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
+}
+.recipe-card::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.6rem;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(230, 215, 160, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.pin-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .pin-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pin {
+  background: light-dark(#fffdf5, #352c23);
+  color: var(--ink);
+  border: 0;
+  border-left: 4px solid var(--highlight);
+  border-radius: 2px;
+  box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pin-grid > :nth-child(odd) > .pin {
+  transform: rotate(-0.8deg);
+}
+.pin-grid > :nth-child(even) > .pin {
+  transform: rotate(0.8deg);
+}
+.pin:hover {
+  transform: rotate(0) translateY(-3px);
+  box-shadow: 2px 8px 14px rgba(0, 0, 0, 0.3);
+}
+.pin .card-title {
+  padding-right: 6rem;
+  font-size: 1.9rem;
+  color: var(--accent);
+}
+.pin .card-subtitle {
+  font-style: italic;
+  opacity: 0.75;
+}
+.pin::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--highlight);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+}
+.pin .stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-clip: border-box;
+  border-radius: 0.375rem;
+}
+
+.card-header {
+  border-bottom: 1px dashed color-mix(in oklab, var(--accent), white 20%);
+  padding: 0.5rem 1rem;
+}
+
+.card-title, .card-subtitle {
+  margin: 0;
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: 1rem;
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+.card-footer {
+  padding: 0.5rem 1rem;
+  border-top: 1px dashed color-mix(in oklab, var(--accent), white 20%);
+}
+
+.status {
+  position: relative;
+  float: right;
+  max-width: 11rem;
+  background: light-dark(#f7e27a, #8a7a2f);
+  color: light-dark(#3b3226, #f3ead0);
+  border: 0;
+  border-radius: 0;
+  margin: 0 0 1rem 1rem;
+  transform: rotate(2.5deg);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.25);
+  font-family: "Shadows Into Light", cursive;
+}
+.status .card-header {
+  border: 0;
+}
+.status .card-body {
+  padding-top: 0;
+}
+.status::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.18) 50%);
+}
+
+.forage-list {
+  float: right;
+  max-width: 15rem;
+  background: none;
+  border: 0;
+  margin: 0 0 1rem 1rem;
+  font-family: "Shadows Into Light", cursive;
+  background: light-dark(#e9dcc0, #3a3026);
+  clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 3%, 52% 0, 66% 2%, 80% 0, 92% 3%, 100% 1%, 100% 97%, 91% 100%, 78% 97%, 62% 100%, 47% 98%, 31% 100%, 17% 97%, 8% 100%, 0 98%);
+  transform: rotate(-2deg);
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3));
+}
+.forage-list .card-header {
+  font-size: 1.3rem;
+  border: 0;
+}
+.forage-list .card-body {
+  padding: 0 0.5rem 1rem;
+}
+
+.basket {
+  max-width: 20rem;
+  background: color-mix(in srgb, var(--highlight) 25%, transparent);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+}
+.basket .card-header {
+  padding: 0.25rem;
+  font-family: "Shadows Into Light", cursive;
+  font-size: 1.2rem;
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+}
+.basket .card-body {
+  padding: 0.25rem 0.5rem;
+}
+.basket .basket-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.basket .basket-items li {
+  font-family: "Shadows Into Light", cursive;
+}
+.basket .basket-items .qty {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+}
+
+.stock summary {
+  font-size: 1.4rem;
+  text-align: center;
+  cursor: pointer;
+}
+.stock .stock-shelf {
+  list-style: none;
+  padding: 0 0 0.5rem;
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.9rem 0.6rem;
+}
+.stock .jar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0.4rem 0.3rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 0.25rem;
+  color: var(--ink);
+}
+.stock .jar::after {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: -0.3rem;
+  bottom: -0.5rem;
+  height: 0.35rem;
+  background: color-mix(in srgb, var(--desk) 80%, var(--ink));
+  border-radius: 1px;
+}
+.stock .jar-name {
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.stock .jar-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.1rem;
+}
+
+details.stock {
+  margin-top: 3rem;
+}
+
+.doodle {
+  width: 3rem;
+  height: 3rem;
+  fill: currentColor;
+  color: var(--highlight);
+  opacity: 0.9;
+  pointer-events: none;
+  flex: none;
+}
+
+.doodle-float {
+  float: right;
+  margin: 0 0 0.5rem 1rem;
+  transform: rotate(8deg);
+}
+
+h2 .doodle {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.1em;
 }
 
 /*# sourceMappingURL=styles.css.map */

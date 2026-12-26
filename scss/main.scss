@@ -13,16 +13,18 @@
 @use 'page-setup/text';
 @use 'page-setup/table';
 
+@use 'ledgers/ledger';
+@use 'ledgers/patient-list';
+
 @use 'navigation/index-page';
 @use 'navigation/ribbons';
 @use 'navigation/pager';
 
 @use 'cards/recipe';
-@use 'cards/patient';
+@use 'cards/pin';
 @use 'cards/status';
 @use 'cards/forage-list';
 @use 'cards/basket';
 @use 'cards/stock';
 
 @use 'decor/doodles';
-@use 'page-setup/ledger';

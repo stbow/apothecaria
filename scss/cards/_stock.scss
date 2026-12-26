@@ -1,6 +1,4 @@
 .stock {
-  margin-top: 3rem;
-
   summary {
     //font-family: 'Caveat', cursive;
     font-size: 1.4rem;
@@ -49,4 +47,8 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.1rem;
   }
+}
+
+details.stock {
+  margin-top: 3rem;
 }
