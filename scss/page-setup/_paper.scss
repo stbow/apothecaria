@@ -32,5 +32,6 @@
         rgba(0,0,0,.14) 50%,
         transparent calc(50% + 2.5rem)),
       var(--paper);
+    border-radius: 6px;
   }
 }

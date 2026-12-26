@@ -277,6 +277,7 @@ hr::after {
     align-items: start;
     padding: 2.5rem 3rem;
     background: linear-gradient(var(--accent) 55%, transparent 0) center top/2px 14px repeat-y, linear-gradient(90deg, transparent calc(50% - 2.5rem), rgba(0, 0, 0, 0.14) 50%, transparent calc(50% + 2.5rem)), var(--paper);
+    border-radius: 6px;
   }
 }
 
@@ -660,16 +661,44 @@ table.ledger tfoot td {
 }
 
 .recipe-card {
-  position: relative;
-  margin: 1rem;
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
   border: 0;
+}
+
+.recipe-grid {
+  columns: 24rem;
+  gap: 2.5rem;
+  align-items: start;
+  width: var(--wide-w);
+  margin: auto;
+}
+.recipe-grid > .recipe-card {
+  margin: 0 0 2rem;
+  border-left: 4px solid var(--highlight);
+  break-inside: avoid;
+}
+.recipe-grid > .recipe-card::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--highlight);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+}
+
+.paper .recipe-card {
+  position: relative;
+  margin: 2rem 1rem;
   border-top: 3px solid #b5483a;
   transform: rotate(-1deg);
   box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
 }
-.recipe-card::before {
+.paper .recipe-card::before {
   content: "";
   position: absolute;
   top: -0.8rem;
@@ -706,10 +735,6 @@ table.ledger tfoot td {
 }
 .pin-grid > :nth-child(even) > .pin {
   transform: rotate(0.8deg);
-}
-.pin:hover {
-  transform: rotate(0) translateY(-3px);
-  box-shadow: 2px 8px 14px rgba(0, 0, 0, 0.3);
 }
 .pin .card-title {
   padding-right: 6rem;
