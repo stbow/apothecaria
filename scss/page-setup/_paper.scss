@@ -14,3 +14,23 @@
   border-radius: 2px 6px 6px 2px;
   box-shadow: 0 10px 40px rgba(0,0,0,.35);
 }
+
+.paper.spread {
+  @media (min-width: 992px) {
+    max-width: var(--wide-w);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-items: start;
+    padding: 2.5rem 3rem;
+    background:
+      // stitching down the middle
+      linear-gradient(var(--accent) 55%, transparent 0) center top / 2px 14px repeat-y,
+      // soft shadow where the pages fold
+      linear-gradient(90deg,
+        transparent calc(50% - 2.5rem),
+        rgba(0,0,0,.14) 50%,
+        transparent calc(50% + 2.5rem)),
+      var(--paper);
+  }
+}
