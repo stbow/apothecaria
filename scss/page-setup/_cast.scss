@@ -3,6 +3,10 @@
 .cast-container {
   width: var(--wide-w);
   margin: auto;
+
+  .cast-item {
+    margin: 1rem;
+  }
 }
 
 .cast-filters {

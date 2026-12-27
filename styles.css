@@ -33,6 +33,7 @@
 [data-season=spring] {
   --paper: light-dark(#f4efdc, #2a231c);
   --ink: light-dark(#3b3226, #e6d5b8);
+  --ink-reversed: light-dark(#e6d5b8, #3b3226);
   --accent: light-dark(#6b8e4e, #8fae72);
   --highlight: light-dark(#c9a0b8, #b58aa3);
 }
@@ -40,6 +41,7 @@
 [data-season=summer] {
   --paper: light-dark(#f6ecd0, #2c241a);
   --ink: light-dark(#3a2e20, #e8d6b0);
+  --ink-reversed: light-dark(#e8d6b0, #3a2e20);
   --accent: light-dark(#b7791f, #d19a45);
   --highlight: light-dark(#7aa05a, #8fb070);
 }
@@ -47,6 +49,7 @@
 [data-season=autumn] {
   --paper: light-dark(#f1e3cb, #2b211a);
   --ink: light-dark(#3d2b1f, #e8d2b4);
+  --ink-reversed: light-dark(#e8d2b4, #3d2b1f);
   --accent: light-dark(#a8502a, #cf7a52);
   --highlight: light-dark(#8a3b4a, #b0626f);
 }
@@ -54,6 +57,7 @@
 [data-season=winter] {
   --paper: light-dark(#ece9e2, #22252b);
   --ink: light-dark(#2e3138, #d8dde6);
+  --ink-reversed: light-dark(#d8dde6, #2e3138);
   --accent: light-dark(#5c7a8a, #86a6b6);
   --highlight: light-dark(#7d6b8f, #a290b5);
 }
@@ -363,6 +367,17 @@ s, del {
   color: light-dark(#8a3b4a, #b0626f);
 }
 
+blockquote {
+  max-width: 80%;
+  margin: 1rem auto;
+  background-color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  color: var(--ink-reversed);
+  border-left: 4px solid color-mix(in srgb, var(--highlight) 80%, var(--paper));
+  text-align: right;
+  font-style: italic;
+  padding: 0.75rem;
+}
+
 table.list {
   border-collapse: collapse;
   background-color: transparent;
@@ -381,6 +396,9 @@ table.list th {
 .cast-container {
   width: var(--wide-w);
   margin: auto;
+}
+.cast-container .cast-item {
+  margin: 1rem;
 }
 
 .cast-filters button {
@@ -758,7 +776,6 @@ table.ledger tfoot td {
 }
 
 .pin {
-  margin: 1rem;
   max-width: 20rem;
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
