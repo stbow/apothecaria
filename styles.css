@@ -236,7 +236,7 @@ blockquote {
 .pin-grid > :nth-child(even) > .pin {
   transform: rotate(0.8deg);
 }
-.pin-grid > .pin:hover {
+.pin-grid > * > .pin:hover {
   transform: rotate(0) translateY(-3px);
   box-shadow: 2px 8px 14px rgba(0, 0, 0, 0.3);
 }
@@ -246,10 +246,8 @@ blockquote {
   max-width: var(--paper-w);
   position: relative;
   z-index: 1;
-  position: relative;
   display: flow-root;
   margin: 2rem auto 1rem;
-  margin-inline: auto;
   padding: 2.5rem 2.25rem 2.5rem 3.25rem;
   background: linear-gradient(var(--accent) 55%, transparent 0) 1.5rem 0/2px 14px repeat-y, var(--paper);
   border-radius: 2px 6px 6px 2px;
@@ -280,6 +278,12 @@ blockquote {
   flex-direction: column;
   gap: 0.6rem;
   filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35));
+  display: none;
+}
+@media (min-width: 992px) {
+  .ribbons {
+    display: flex;
+  }
 }
 
 .ribbon {
@@ -321,13 +325,6 @@ blockquote {
   color: #efe3c8;
   font-family: "Caveat", cursive;
   font-size: 1.4rem;
-}
-.journal-pager a {
-  color: inherit;
-  text-decoration: none;
-}
-.journal-pager a:hover {
-  text-decoration: underline;
 }
 
 .ledger-pager {
@@ -407,9 +404,11 @@ table.list th {
 }
 .ledger-paper h2 {
   margin: 0;
+  font-size: 1.45rem;
 }
 .ledger-paper h3 {
   margin: 0.8rem 0;
+  font-size: 1rem;
 }
 
 table.ledger {
@@ -459,7 +458,6 @@ table.ledger tr .col-date {
 table.ledger tr .col-desc {
   text-align: left;
   border-left: 3px double var(--rule-major);
-  padding-left: 0.7rem;
 }
 table.ledger tr .col-revenue {
   text-align: right;
@@ -558,7 +556,6 @@ details.stock {
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
   border-left: 4px solid var(--highlight);
-  border-radius: 2px;
   box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -811,10 +808,6 @@ s, del {
   color: light-dark(#8a3b4a, #b0626f);
 }
 
-.bi {
-  color: currentColor;
-}
-
 .doodle {
   width: 3rem;
   height: 3rem;
@@ -898,11 +891,6 @@ h2 .doodle {
   display: none !important;
 }
 
-@media (min-width: 992px) {
-  .d-lg-flex {
-    display: flex !important;
-  }
-}
 .float-right {
   float: right;
   margin-left: 1rem;

@@ -12,7 +12,7 @@
     transform: rotate(.8deg);
   }
 
-  > .pin:hover {
+  > * > .pin:hover {
     transform: rotate(0) translateY(-3px);
     box-shadow: 2px 8px 14px rgba(0,0,0,.3);
   }

@@ -36,10 +36,12 @@
 
   h2 {
     margin: 0;
+    font-size: 1.45rem;
   }
 
   h3 {
     margin: .8rem 0;
+    font-size: 1rem;
   }
 }
 
@@ -98,7 +100,6 @@ table.ledger tr {
   .col-desc  {
     text-align: left;
     border-left: 3px double var(--rule-major);
-    padding-left: 0.7rem;
   }
   .col-revenue {
     text-align: right;

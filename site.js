@@ -23,7 +23,6 @@ const isWritten = w => w.week <= w.season.written;
 function buildRibbons() {
   const nav = document.querySelector('.ribbons');
   if (!nav) return;
-  nav.classList.add('hidden', 'd-lg-flex');
   const current = root.dataset.season;
   nav.innerHTML = SEASONS.map(s => {
     const href = s.written ? pageFor(s, 1) : `index.html#${s.id}`;
@@ -55,9 +54,9 @@ function buildIndex() {
   const el = document.querySelector('#journal-index');
   if (!el) return;
   el.innerHTML = SEASONS.map(s => `
-    <section id="${s.id}" data-season="${s.id}" class="index-season mb-4">
+    <section id="${s.id}" data-season="${s.id}" class="index-season">
       <h2>${s.name}</h2>
-      <ol class="index-weeks d-flex flex-wrap gap-2 list-unstyled">
+      <ol class="index-weeks">
         ${Array.from({ length: WEEKS_PER_SEASON }, (_, i) => i + 1).map(w =>
           w <= s.written
             ? `<li><a href="${pageFor(s, w)}">${w}</a></li>`
