@@ -2,7 +2,7 @@
 
 .ledger-sheet {
   min-width: 0;
-  max-width: 900px;
+  max-width: var(--ledger-w);
   margin: 0 auto;
   background-color: var(--paper);
   border: 1px solid #bfb399;
@@ -152,7 +152,7 @@ table.ledger {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  // max-width: 44rem;
+  max-width: var(--ledger-w);
   margin: 1rem auto 2rem;
   padding: 0 .5rem;
   color: #efe3c8;

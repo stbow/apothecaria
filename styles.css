@@ -7,11 +7,13 @@
 :root {
   --paper-w: 48rem;
   --wide-w: min(90%, 70rem);
+  --ledger-w: 60rem;
   color-scheme: light dark;
   --desk: light-dark(#5a4632, #1f1a16);
   --paper: light-dark(#f3eddc, #25221f);
   --ink: light-dark(#33302b, #e6d9bd);
   --ink-muted: light-dark(#554e43, #b5a98f);
+  --ink-reversed: light-dark(#e6d9bd, #33302b);
   --accent: light-dark(#3d4a7a, #8d9bd1);
   --highlight: light-dark(#b8923a, #d0aa55);
   --rule-green: light-dark(#8fb0a9, #47605b);
@@ -376,9 +378,32 @@ table.list th {
   border-bottom: 2px solid var(--highlight);
 }
 
+.cast-container {
+  width: var(--wide-w);
+  margin: auto;
+}
+
+.cast-filters button {
+  padding: 0.1rem 0.75rem;
+  margin-bottom: 0.5rem;
+  background: transparent;
+  color: #efe3c8;
+  border: 1px solid #efe3c8;
+}
+.cast-filters button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--ink-reversed);
+}
+.cast-filters button:first-child {
+  border-radius: 5px 0 0 5px;
+}
+.cast-filters button:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
 .ledger-sheet {
   min-width: 0;
-  max-width: 900px;
+  max-width: var(--ledger-w);
   margin: 0 auto;
   background-color: var(--paper);
   border: 1px solid #bfb399;
@@ -522,6 +547,7 @@ table.ledger tfoot td {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  max-width: var(--ledger-w);
   margin: 1rem auto 2rem;
   padding: 0 0.5rem;
   color: #efe3c8;
@@ -720,8 +746,20 @@ table.ledger tfoot td {
     grid-template-columns: 1fr 1fr;
   }
 }
+.pin-grid > :nth-child(odd) > .pin {
+  transform: rotate(-0.8deg);
+}
+.pin-grid > :nth-child(even) > .pin {
+  transform: rotate(0.8deg);
+}
+.pin-grid > .pin:hover {
+  transform: rotate(0) translateY(-3px);
+  box-shadow: 2px 8px 14px rgba(0, 0, 0, 0.3);
+}
 
 .pin {
+  margin: 1rem;
+  max-width: 20rem;
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
   border: 0;
@@ -730,20 +768,13 @@ table.ledger tfoot td {
   box-shadow: 1px 3px 8px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.pin-grid > :nth-child(odd) > .pin {
-  transform: rotate(-0.8deg);
-}
-.pin-grid > :nth-child(even) > .pin {
-  transform: rotate(0.8deg);
-}
 .pin .card-title {
-  padding-right: 6rem;
-  font-size: 1.9rem;
   color: var(--accent);
 }
 .pin .card-subtitle {
   font-style: italic;
   opacity: 0.75;
+  margin-bottom: 1rem;
 }
 .pin::before {
   content: "";
@@ -761,6 +792,10 @@ table.ledger tfoot td {
   position: absolute;
   top: 1rem;
   right: 1rem;
+}
+
+.patient .card-title {
+  padding-right: 6rem;
 }
 
 .card {

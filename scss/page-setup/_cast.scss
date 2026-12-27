@@ -1,0 +1,28 @@
+@use '../defaults/fonts' as *;
+
+.cast-container {
+  width: var(--wide-w);
+  margin: auto;
+}
+
+.cast-filters {
+  button {
+    padding: 0.1rem 0.75rem;
+    margin-bottom: .5rem;
+    background: transparent;
+    color: #efe3c8;
+    border: 1px solid #efe3c8;
+
+    &[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--ink-reversed);
+    }
+  }
+
+  button:first-child {
+    border-radius: 5px 0 0 5px;
+  }
+  button:last-child {
+    border-radius: 0 5px 5px 0;
+  }
+}

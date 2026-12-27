@@ -4,9 +4,23 @@
   grid-template-columns: 1fr;
 
   @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
+
+  > :nth-child(odd) > .pin {
+    transform: rotate(-.8deg);
+  }
+  > :nth-child(even) > .pin {
+    transform: rotate(.8deg);
+  }
+
+  > .pin:hover {
+    transform: rotate(0) translateY(-3px);
+    box-shadow: 2px 8px 14px rgba(0,0,0,.3);
+  }
 }
 
 .pin {
+  margin: 1rem;
+  max-width: 20rem;
   background: light-dark(#fffdf5, #352c23);
   color: var(--ink);
   border: 0;
@@ -15,28 +29,14 @@
   box-shadow: 1px 3px 8px rgba(0,0,0,.25);
   transition: transform .15s ease, box-shadow .15s ease;
 
-  //reminder: the & symbol here is basically just filling in the pin -- .pin in this case
-  .pin-grid > :nth-child(odd) > & {
-    transform: rotate(-.8deg);
-  }
-  .pin-grid > :nth-child(even) > & {
-    transform: rotate(.8deg);
-  }
-
-  // &:hover {
-  //   transform: rotate(0) translateY(-3px);
-  //   box-shadow: 2px 8px 14px rgba(0,0,0,.3);
-  // }
-
   .card-title {
-    padding-right: 6rem;
-    font-size: 1.9rem;
     color: var(--accent);
   }
 
   .card-subtitle {
     font-style: italic;
     opacity: .75;
+    margin-bottom: 1rem;
   }
 
   &::before { //pushpin
@@ -54,4 +54,8 @@
     top: 1rem;
     right: 1rem;
   }
+}
+
+.patient .card-title {
+  padding-right: 6rem;
 }

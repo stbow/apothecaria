@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=IBM+Plex+Mono&family=Caveat&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>Characters</title>
+  <script src="site.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="home-link" aria-label="Home"><i class="bi bi-house-fill"></i></a>
+    <h1>Cast of Characters</h1>
+    <button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-circle-half"></i></button>
+  </header>
+
+  <main class="cast-container">
+    <div class="cast-filters" role="group" aria-label="Filter characters">
+      <button type="button" data-filter="*" aria-pressed="true">All</button>
+      <button type="button" data-filter=".patient" aria-pressed="false">Patients</button>
+      <button type="button" data-filter=".folk" aria-pressed="false">Folk</button>
+      <button type="button" data-filter=".creature" aria-pressed="false">Creatures</button>
+    </div>
+    <div class="cast-filters" role="group" aria-label="Sort characters">
+      <button type="button" data-sort="week" aria-pressed="true">By date</button>
+      <button type="button" data-sort="name" aria-pressed="false">A to Z</button>
+    </div>
+
+    <div class="cast">
+      <div class="cast-item patient" data-name="harben" data-week="101">
+        <div id="harben" class="pin card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-body">
+            <h3 class="card-title">Harben</h3>
+            <p class="card-subtitle">Farmer</p>
+            <p class="card-text">Human, married, brought in by his brother.</p>
+            <p class="card-text">Treated for Druidic Madness in <a href="journal/spring-01.html">spring, week 1</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item creature" data-name="demon" data-week="101">
+        <div id="demon" class="pin card">
+          <div class="card-body">
+            <h3 class="card-title">The Demon</h3>
+            <p class="card-subtitle">Demon</p>
+            <p class="card-text">Held in center of Hero's Hollow. Likes to chat.</p>
+            <p class="card-text">Met during <a href="journal/spring-01.html">spring, week 1</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item patient" data-name="george" data-week="102">
+        <div id="george" class="pin card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-body">
+            <h3 class="card-title">George</h3>
+            <p class="card-subtitle">Monster</p>
+            <p class="card-text">Half-octopus, half-bird hybrid.</p>
+            <p class="card-text">Treated for Yeti Chest in <a href="journal/spring-02.html">spring, week 2</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item creature" data-name="bas-bata" data-week="102">
+        <div id="bas-bata" class="pin card">
+          <span class="stamp active">Active</span>
+          <div class="card-body">
+            <h3 class="card-title">B&#225;s B&#225;ta</h3>
+            <p class="card-subtitle">Sea monster</p>
+            <p class="card-text">Loch guardian. Bad tooth.</p>
+            <p class="card-text">Nearly got eaten by during <a href="journal/spring-02.html">spring, week 2</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item folk" data-name="gloria" data-week="103">
+        <div id="gloria" class="pin card">
+          <div class="card-body">
+            <h3 class="card-title">Gloria</h3>
+            <p class="card-text">My niece and helper.</p>
+            <p class="card-text">Visited during <a href="journal/spring-03.html" class="card-text">spring, week 3</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item patient" data-name="sarah" data-week="103">
+        <div id="sarah" class="pin card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-body">
+            <h3 class="card-title">Sarah</h3>
+            <p class="card-subtitle">Child</p>
+            <p class="card-text">Human child, age 10.</p>
+            <p class="card-text">Treated for Druidic Madness in <a href="journal/spring-03.html">spring, week 3</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item folk" data-name="leaf" data-week="103">
+        <div id="leaf" class="pin card">
+          <div class="card-body">
+            <h3 class="card-title">Leaf</h3>
+            <p class="card-subtitle">Druid</p>
+            <p class="card-text">Friendly druid. Hangs out in forest.</p>
+            <p class="card-text">Met during <a href="journal/spring-03.html">spring, week 3</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item folk" data-name="theodmon" data-week="103">
+        <div id="theodmon" class="pin card">
+          <div class="card-body">
+            <h3 class="card-title">Lord Theodmon Virsys</h3>
+            <p class="card-subtitle">Elf</p>
+            <p class="card-text">Elf who trades stories for gifts.</p>
+            <p class="card-text">Met during <a href="journal/spring-03.html">spring, week 3</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item patient" data-name="stella" data-week="104">
+        <div id="stella" class="pin card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-body">
+            <h3 class="card-title">Stella</h3>
+            <p class="card-subtitle">Baker</p>
+            <p class="card-text">Human, probably 30s or 40s. Runs the village bakery. Makes amazing donuts.</p>
+            <p class="card-text">Treated for Baker's Blisters in <a href="journal/spring-04.html">spring, week 4</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item creature" data-name="glim-giant" data-week="104">
+        <div id="giant" class="pin card">
+          <div class="card-body">
+            <h3 class="card-title">The Glimmerwood Giant</h3>
+            <p class="card-subtitle">Giant</p>
+            <p class="card-text">Lives in the forest. Snores loudly.</p>
+            <p class="card-text">Discovered during <a href="journal/spring-04.html">spring, week 4</a>. Did not wake up.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cast-item patient" data-name="waltin" data-week="105">
+        <div id="waltin" class="pin card">
+          <span class="stamp treated">Treated</span>
+          <div class="card-body">
+            <h3 class="card-title">Waltin</h3>
+            <p class="card-subtitle">Innkeeper</p>
+            <p class="card-text">Human, late 50s or early 60s. Runs village b&b.</p>
+            <p class="card-text">Treated for Magnetic Thumb in <a href="journal/spring-05.html">spring, week 5</a>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3.0.6/dist/isotope.pkgd.min.js"></script>
+  <script>
+    const cast = document.querySelector('.cast');
+    const iso = new Isotope(cast, {
+      itemSelector: '.cast-item',
+      percentPosition: true,
+      transitionDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : '0.4s',
+      getSortData: {
+        name: '[data-name]',
+        week: '[data-week] parseInt'
+      },
+      sortBy: ['week', 'original-order']
+    });
+
+    function wireButtons(attr, apply) {
+      const group = document.querySelectorAll(`.cast-filters button[data-${attr}]`);
+      group.forEach(button => button.addEventListener('click', () => {
+        group.forEach(b => b.setAttribute('aria-pressed', b === button));
+        apply(button.dataset[attr]);
+      }));
+    }
+
+    wireButtons('filter', filter => iso.arrange({ filter }));
+    wireButtons('sort', sort => iso.arrange({
+      sortBy: sort === 'week' ? ['week', 'original-order'] : sort
+    }));
+
+    // Re-measure once web fonts load, then jump to a linked character
+    document.fonts.ready.then(() => {
+      iso.layout();
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ block: 'center' });
+    });
+  </script>
+</body>
+</html>

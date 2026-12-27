@@ -1,11 +1,13 @@
 :root {
   --paper-w: 48rem;
   --wide-w: min(90%, 70rem);
+  --ledger-w: 60rem;
   color-scheme: light dark;
   --desk:      light-dark(#5a4632, #1f1a16);
   --paper:     light-dark(#f3eddc, #25221f);
   --ink:       light-dark(#33302b, #e6d9bd);
   --ink-muted: light-dark(#554e43, #b5a98f);
+  --ink-reversed: light-dark(#e6d9bd, #33302b);
   --accent:    light-dark(#3d4a7a, #8d9bd1);
   --highlight: light-dark(#b8923a, #d0aa55);
   --rule-green: light-dark(#8fb0a9, #47605b);
