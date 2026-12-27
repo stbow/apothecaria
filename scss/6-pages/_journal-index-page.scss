@@ -1,4 +1,4 @@
-@use '../defaults/fonts' as *;
+@use '../1-variables/fonts' as *;
 
 .index-season {
   margin-bottom: 1.5rem;
@@ -28,15 +28,5 @@
   &:hover {
     background: var(--accent);
     color: var(--paper);
-  }
-}
-
-.d-none {
-  display: none !important;
-}
-
-@media (min-width: 992px) {
-  .d-lg-flex {
-    display: flex !important;
   }
 }

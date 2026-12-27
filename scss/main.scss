@@ -4,28 +4,34 @@
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
 
-@use 'defaults/colors';
-@use 'defaults/reset';
+@use '1-variables/widths';
+@use '1-variables/colors';
+@use '1-variables/fonts';
 
-@use 'page-setup/desk';
-@use 'decor/separators';
-@use 'page-setup/paper';
-@use 'page-setup/text';
-@use 'page-setup/table';
-@use 'page-setup/cast';
+@use '2-base/reset';
+@use '2-base/elements';
 
-@use 'ledgers/ledger';
-@use 'ledgers/patient-list';
+@use '3-layouts/grids';
+@use '3-layouts/paper';
+@use '3-layouts/ribbons';
+@use '3-layouts/pager';
 
-@use 'navigation/index-page';
-@use 'navigation/ribbons';
-@use 'navigation/pager';
+@use '4-components/buttons';
+@use '4-components/tables';
+@use '4-components/ledgers';
+@use '4-components/stock-jars';
+@use '4-components/card-base';
+@use '4-components/cards-styles';
 
-@use 'cards/recipe';
-@use 'cards/pin';
-@use 'cards/status';
-@use 'cards/forage-list';
-@use 'cards/basket';
-@use 'cards/stock';
+@use '5-decor/separators';
+@use '5-decor/text-styles';
+@use '5-decor/tags';
+@use '5-decor/stamp';
+@use '5-decor/doodles';
 
-@use 'decor/doodles';
+@use '6-pages/cast-page';
+@use '6-pages/journal-index-page';
+
+@use '7-helpers/display';
+@use '7-helpers/position';
+@use '7-helpers/spacing';

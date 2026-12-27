@@ -1,0 +1,23 @@
+@use '../1-variables/fonts' as *;
+
+.tags {
+  color: var(--accent);
+  font-style: italic;
+  font-variant: small-caps;
+
+  > .bi {
+    font-size: 0.75rem;
+  }
+}
+
+.card .tags {
+  display: inline-block;
+  padding: .2rem .45rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  font-size: .9rem;
+  font-family: $font-mono;
+  font-style: normal;
+  font-variant: normal;
+}
+

@@ -1,0 +1,19 @@
+.pin-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
+
+  > :nth-child(odd) > .pin {
+    transform: rotate(-.8deg);
+  }
+  > :nth-child(even) > .pin {
+    transform: rotate(.8deg);
+  }
+
+  > .pin:hover {
+    transform: rotate(0) translateY(-3px);
+    box-shadow: 2px 8px 14px rgba(0,0,0,.3);
+  }
+}

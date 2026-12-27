@@ -1,6 +1,5 @@
-@use '../defaults/fonts' as *;
-
-// DESK is setting up the defaults for all page elements
+// PAGE ELEMENTS - anything with a bare selector tag
+@use '../1-variables/fonts' as *;
 
 body {
   margin: 0;
@@ -52,8 +51,8 @@ header {
 
 h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
-  margin-bottom: .5rem;
-  line-height: 1.2;
+  //margin-bottom: .5rem;
+  //line-height: 1.2;
   color: var(--accent);
   font-family: $font-hand;
   font-weight: 500;
@@ -64,7 +63,17 @@ a {
   text-decoration: none;
 
   &:hover {
-    text-decoration: underline;
+    text-decoration: underline dashed;
   }
 }
 
+blockquote {
+  max-width: 80%;
+  margin: 1rem auto;
+  background-color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  color: var(--ink-reversed);
+  border-left: 4px solid color-mix(in srgb, var(--highlight) 80%, var(--paper));
+  text-align: right;
+  font-style: italic;
+  padding: .75rem;
+}

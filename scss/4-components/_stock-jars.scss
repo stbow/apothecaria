@@ -1,3 +1,9 @@
+@use '../1-variables/fonts' as *;
+
+details.stock { //when the shelf is in a journal entry page
+  margin-top: 3rem;
+}
+
 .stock {
   summary {
     //font-family: 'Caveat', cursive;
@@ -37,18 +43,16 @@
   }
 
   .jar-name {
-    font-family: 'Caveat', cursive;
+    font-family: $font-hand;
     font-size: 1.15rem;
     line-height: 1.1;
     text-align: center;
   }
 
   .jar-count {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: $font-mono;
     font-size: 1.1rem;
   }
 }
 
-details.stock {
-  margin-top: 3rem;
-}
+

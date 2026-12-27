@@ -1,5 +1,8 @@
-table.list {
+table {
   border-collapse: collapse;
+}
+
+table.list {
   background-color: transparent;
   border: 1px solid var(--accent);
   padding: .5rem .5rem;

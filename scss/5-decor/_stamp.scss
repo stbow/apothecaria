@@ -1,0 +1,23 @@
+@use '../1-variables/fonts' as *;
+
+.stamp {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  font: 700 .75rem "IBM Plex Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .8;
+
+  &.active {
+    color: light-dark(#a8502a, #cf7a52);
+  }
+  &.treated {
+    color: light-dark(#4f7a3a, #8fb070);
+  }
+  &.missed {
+    color: light-dark(#8a3b4a, #b0626f);
+  }
+}

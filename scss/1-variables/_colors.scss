@@ -1,7 +1,4 @@
 :root {
-  --paper-w: 48rem;
-  --wide-w: min(90%, 70rem);
-  --ledger-w: 60rem;
   color-scheme: light dark;
   --desk:      light-dark(#5a4632, #1f1a16);
   --paper:     light-dark(#f3eddc, #25221f);
@@ -15,7 +12,7 @@
   --revenue-ink: light-dark(#2f3a63, #aab6e0);
   --expense-ink: light-dark(#6e2620, #e39a90);
 }
-
+// LATER - change to remove the bs abbreviation?
 :root[data-bs-theme="light"] { color-scheme: light; }
 
 :root[data-bs-theme="dark"]  { color-scheme: dark; }

@@ -23,7 +23,7 @@ const isWritten = w => w.week <= w.season.written;
 function buildRibbons() {
   const nav = document.querySelector('.ribbons');
   if (!nav) return;
-  nav.classList.add('d-none', 'd-lg-flex');
+  nav.classList.add('hidden', 'd-lg-flex');
   const current = root.dataset.season;
   nav.innerHTML = SEASONS.map(s => {
     const href = s.written ? pageFor(s, 1) : `index.html#${s.id}`;

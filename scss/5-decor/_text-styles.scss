@@ -1,0 +1,36 @@
+@use '../1-variables/fonts' as *;
+
+.travel {
+  width: fit-content;
+  max-width: 80%;
+  margin: 1.75rem;
+  text-align: right;
+  font-style: italic;
+  font-size: .95rem;
+  opacity: .8;
+}
+
+.notes {
+  font-family: $font-note;
+}
+
+.delta {
+  font-family: $font-mono;
+  font-size: .7rem;
+
+  &.up {
+    color: var(--accent);
+  }
+
+  &.down {
+    color: light-dark(#58151c, #ea868f);
+  }
+}
+
+s, del {
+  text-decoration-thickness: 2px;
+}
+
+.small {
+  font-size: 0.875em;
+}

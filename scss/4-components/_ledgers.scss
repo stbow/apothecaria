@@ -1,0 +1,136 @@
+@use '../1-variables/fonts' as *;
+
+.ledger-paper {
+  min-width: 0;
+  max-width: var(--ledger-w);
+  margin: 0 auto;
+  background-color: var(--paper);
+  border: 1px solid #bfb399;
+  box-shadow:
+    0 2px 6px rgba(35, 32, 28, 0.14),
+    inset 0 0 40px rgba(185, 169, 136, 0.28);
+  padding: 2rem 2.25rem 2.5rem;
+  font-family: $font-serif;
+
+  .ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 3px double var(--rule-major);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ledger-meta {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  h2, h3 {
+    letter-spacing: 0.14em;
+    font-family: $font-serif;
+    text-transform: uppercase;
+    font-weight: normal;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  h3 {
+    margin: .8rem 0;
+  }
+}
+
+table.ledger {
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    font-size: 0.72rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    padding: 0.45rem 0.4rem;
+    border-top: 2px solid var(--rule-major);
+    border-bottom: 3px double var(--rule-major);
+    text-align: center;
+  }
+
+  tbody td, tfoot td {
+    height: 1.95rem;
+    vertical-align: bottom;
+  }
+
+  tbody td {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.96rem;
+    border-bottom: 1px solid var(--rule-green);
+  }
+
+  // green tint every 4th row
+  tbody tr:nth-child(4n) td {
+    background-color: rgba(143, 176, 169, 0.11);
+  }
+
+  .ledger-note {
+    font-style: italic;
+    color: var(--ink-muted);
+    padding-left: 1.6rem;
+  }
+
+  tfoot td {
+    padding-top: 0.45rem;
+    padding-bottom: 0.4rem;
+    border-top: 2px solid var(--ink);
+    border-bottom: 3px double var(--ink);
+    font-weight: bold;
+  }
+}
+
+table.ledger tr {
+  .col-date {
+    text-align: right;
+  }
+  .col-desc  {
+    text-align: left;
+    border-left: 3px double var(--rule-major);
+    padding-left: 0.7rem;
+  }
+  .col-revenue {
+    text-align: right;
+    border-left: 3px double var(--rule-green);
+    color: var(--revenue-ink);
+  }
+  .col-expense {
+    text-align: right;
+    border-left: 1px solid var(--rule-green);
+    color: var(--expense-ink);
+  }
+  .col-balance {
+    text-align: right;
+    border-left: 1px solid var(--rule-green);
+  }
+  .col-rep {
+    text-align: center;
+    border-left: 3px double var(--rule-major);
+  }
+
+  // .col-name, .col-stars {
+  //   border-right: 1px solid var(--rule-green);
+  // }
+  // .col-tags {
+  //   border-right: 3px double var(--rule-major);
+  // }
+  // .col-delta {
+  //   text-align: center;
+  //   border-right: 1px solid var(--rule-green);
+  // }
+  // .col-qty {
+  //   text-align: center;
+  //   border-left: 3px double var(--rule-green);
+  // }
+}

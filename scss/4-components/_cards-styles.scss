@@ -1,0 +1,139 @@
+@use '../1-variables/fonts' as *;
+@use 'card-base' as *;
+
+// CAST CARDS
+
+.pin {
+  @include pushpin;
+  max-width: 20rem;
+  background: light-dark(#fffdf5, #352c23);
+  color: var(--ink);
+  //border: 0;
+  border-left: 4px solid var(--highlight);
+  border-radius: 2px;
+  box-shadow: 1px 3px 8px rgba(0,0,0,.25);
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  .card-title {
+    color: var(--accent);
+  }
+
+  .card-subtitle {
+    font-style: italic;
+    opacity: .75;
+    margin-bottom: 1rem;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+.patient .card-title {
+  padding-right: 6rem;
+}
+
+// BASKET CARDS
+
+.basket {
+  @include small-card;
+  max-width: 20rem;
+  background: color-mix(in srgb, var(--highlight) 25%, transparent);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  font-family: $font-note;
+
+  .card-header {
+    font-size: 1.2rem;
+    border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .basket-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .qty { font-family: $font-mono; font-size: .75rem; }
+  }
+}
+
+// FORAGE LIST CARDS
+
+.forage-list {
+  float: right;
+  max-width: 15rem;
+  margin: 0 0 1rem 1rem;
+  font-family: $font-note;
+  background: light-dark(#e9dcc0, #3a3026);
+  clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 3%, 52% 0, 66% 2%, 80% 0, 92% 3%, 100% 1%, 100% 97%, 91% 100%, 78% 97%, 62% 100%, 47% 98%, 31% 100%, 17% 97%, 8% 100%, 0 98%);
+  transform: rotate(-2deg);
+  filter: drop-shadow(2px 4px 4px rgba(0,0,0,.3)); // shadow follows the torn shape
+
+  .card-header {
+    font-size: 1.3rem;
+  }
+
+  .card-body {
+    padding: 0 .5rem 1rem;
+  }
+}
+
+// RECIPE CARDS
+
+.recipe-card {
+  @include card-background;
+  @include dashed-card;
+}
+
+.recipe-grid {
+  columns: 24rem;
+  gap: 2.5rem;
+  align-items: start; // each card keeps its own height
+  width: var(--wide-w);
+  margin: auto;
+
+  > .recipe-card { //when on recipe page
+    @include pushpin;
+    margin: 0 0 2rem;
+    border-left: 4px solid var(--highlight);
+    break-inside: avoid;
+  }
+}
+
+.paper .recipe-card { //when in journal entry
+  @include tape;
+  position: relative;
+  margin: 2rem 1rem;
+  border-top: 3px solid #b5483a;
+  transform: rotate(-1deg);
+  box-shadow: 1px 3px 8px rgba(0,0,0,.25);
+}
+
+// STATUS STICKY NOTES
+
+.status {
+  @include small-card;
+  float: right;
+  max-width: 11rem;
+  background: light-dark(#f7e27a, #8a7a2f);
+  color: light-dark(#3b3226, #f3ead0);
+  border: 0;
+  border-radius: 0;
+  margin: 0 0 1rem 1rem;
+  transform: rotate(2.5deg);
+  box-shadow: 2px 4px 8px rgba(0,0,0,.25);
+  font-family: $font-note;
+
+  &::after {
+    content: "";
+    position: absolute; right: 0; bottom: 0;
+    width: 1.2rem; height: 1.2rem;
+    background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,.18) 50%);
+  }
+}
